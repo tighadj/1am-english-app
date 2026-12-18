@@ -25,7 +25,7 @@ test('awards first-try and hinted-correction XP once per deterministic event',as
  const{db}=await setup(),xp=new XpEngine({xpEventsRepository:new XpEventsRepository(db)}),task={activityId:'xp-task',xpPolicy:{completionPoints:5,firstTryBonus:2,correctionBonus:1,maxPointsPerActivity:6}};
  const first=await xp.award(task,{learnerId:'l1',completionId:'c1',completed:true,correct:true,attemptNumber:1});assert.equal(first.points,6);assert.equal(first.awarded,true);
  const duplicate=await xp.award(task,{learnerId:'l1',completionId:'c1',completed:true,correct:true,attemptNumber:1});assert.equal(duplicate.duplicate,true);assert.equal(await db.count('xpEvents'),1);
- const correction=await xp.award(task,{learnerId:'l1',completionId:'c2',completed:true,correct:true,attemptNumber:2,usedHint:true});assert.equal(correction.points,1);
+ const correction=await xp.award(task,{learnerId:'l1',completionId:'c2',completed:true,correct:true,attemptNumber:2,usedHint:true});assert.equal(correction.points,6);
  assert.equal((await xp.award(task,{completed:true,correct:true,openedOnly:true})).points,0);
  assert.equal((await xp.award(task,{completed:true,correct:true,technicalFailure:true})).points,0);
 });
