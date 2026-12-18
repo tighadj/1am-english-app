@@ -41,10 +41,18 @@ export class IndexedDBAdapter {
       delete: key => requestResult(tx.objectStore(name).delete(key)),
       count: () => requestResult(tx.objectStore(name).count())
     }]));
+    const completion = new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onabort = tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
+    });
     let result;
     try { result = await callback(facade); }
-    catch (error) { tx.abort(); throw error; }
-    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onabort = tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction aborted')); });
+    catch (error) {
+      try { tx.abort(); } catch {}
+      await completion.catch(() => {});
+      throw error;
+    }
+    await completion;
     return result;
   }
   close() { this.db?.close(); }

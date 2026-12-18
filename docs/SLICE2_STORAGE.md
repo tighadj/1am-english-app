@@ -15,7 +15,7 @@
 - Store records use explicit stable keys (`profileId`, `progressId`, `attemptId`, `eventId`, `badgeId`, `itemId`, or `id` depending on store).
 
 ## Legacy migration
-The reader only calls `getItem('1am_store_v21')`; it never calls `setItem` or `removeItem`. The legacy shape was confirmed in the existing app: `name`, `cls`, `xp`, `badges`, and `seq.seq1..seq3` with `correct` and `exam`. Unknown sequence keys and malformed data are routed to `NEEDS_REVIEW`. The migration writes the learner profile, sequence progress, and legacy XP/badge totals into settings, then checks resulting record counts and records its status in `meta`.
+The reader only calls `getItem('1am_store_v21')`; it never calls `setItem` or `removeItem`. The legacy shape was confirmed in the existing app: `name`, `cls`, `xp`, `badges`, and `seq.seq1..seq3` with `correct` and `exam`. Unknown sequence keys and malformed data are routed to `NEEDS_REVIEW`. The migration writes the learner profile, sequence progress, and legacy XP/badge totals into settings, then verifies expected record counts and individual migrated keys before marking completion.
 
 Statuses supported: `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`, `FAILED`, `NEEDS_REVIEW`.
 

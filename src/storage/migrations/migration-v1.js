@@ -1,7 +1,11 @@
 import { readLegacyV21 } from './legacy-v21-reader.js';
 export async function migrateV1({ db, storage, now = () => new Date().toISOString() }) {
   const legacy = readLegacyV21(storage);
-  if (!legacy.found) return { status:'COMPLETED', counts:{profiles:0,courseProgress:0}, sourceFound:false };
+  if (!legacy.found) {
+    const result={id:'migration-v21',status:'COMPLETED',completedAt:now(),counts:{profiles:0,courseProgress:0},sourceFound:false};
+    await db.put('meta',result,'migration-v21');
+    return result;
+  }
   const d=legacy.data;
   const profile={profileId:'current',name:d.name || '',className:d.cls || '1AM 1',legacyVersion:'v21',updatedAt:now()};
   const progress=[];
@@ -10,6 +14,10 @@ export async function migrateV1({ db, storage, now = () => new Date().toISOStrin
   }
   const existing=await db.get('meta','migration-v21');
   if (existing?.status==='COMPLETED') return {status:'COMPLETED',counts:existing.counts,sourceFound:true,alreadyMigrated:true};
+  const profileBefore=await db.get('profiles','current');
+  const progressBefore=await Promise.all(progress.map(item=>db.get('courseProgress',item.progressId)));
+  const profilesBefore=await db.count('profiles');
+  const progressCountBefore=await db.count('courseProgress');
   await db.put('meta',{id:'migration-v21',status:'IN_PROGRESS',startedAt:now()},'migration-v21');
   try {
     await db.transaction(['profiles','courseProgress','settings','meta'],'readwrite',async stores=>{
@@ -19,7 +27,10 @@ export async function migrateV1({ db, storage, now = () => new Date().toISOStrin
       await stores.settings.put({id:'legacy-badges',value:Number.isInteger(d.badges)?d.badges:0},'legacy-badges');
     });
     const counts={profiles:await db.count('profiles'),courseProgress:await db.count('courseProgress')};
-    if(counts.profiles<1 || counts.courseProgress<progress.length) throw new Error('Post-migration record count verification failed');
+    const expectedProfiles=profilesBefore+(profileBefore?0:1);
+    const expectedProgress=progressCountBefore+progressBefore.filter(item=>!item).length;
+    if(counts.profiles!==expectedProfiles || counts.courseProgress!==expectedProgress) throw new Error('Post-migration record count verification failed');
+    for(const item of progress) if(!(await db.get('courseProgress',item.progressId))) throw new Error(`Missing migrated record: ${item.progressId}`);
     const result={id:'migration-v21',status:'COMPLETED',completedAt:now(),counts,sourceFingerprintLength:legacy.raw.length};
     await db.put('meta',result,'migration-v21');
     return {...result,sourceFound:true};
