@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1AM English App v2.1 — Dashboard &amp; All 3 Sequences</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f766e;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .ltr { direction: ltr; text-align: left; }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+
+    .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .badge.xp { background: #f59e0b; color: #1e293b; border-color: #fbbf24; }
+
+    .mode-bar {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .mode-btn.active {
+      background: #1e3a8a;
+      color: #fff;
+      border-color: #1e3a8a;
+    }
+
+    .seq-bar {
+      max-width: 1100px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .seq-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+    }
+    .seq-btn strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .seq-btn span { font-size: 0.8rem; color: var(--muted); }
+    .seq-btn.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+    }
+    .seq-btn.active strong { color: var(--primary-dark); }
+
+    .container { max-width: 1100px; margin: 16px auto; padding: 0 16px 40px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .kpi-card .num { font-size: 1.8rem; font-weight: 800; color: #1e3a8a; }
+    .kpi-card .lbl { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .view, .panel { display: none; }
+    .view.active, .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .card h2 { margin-top: 0; font-size: 1.2rem; color: #1e3a8a; }
+    .card h3 { margin-top: 0; font-size: 1.05rem; color: var(--secondary); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .vocab-card:hover { border-color: var(--primary); }
+    .vocab-emoji { font-size: 2rem; margin-bottom: 6px; }
+    .vocab-en { font-weight: 700; color: #1e3a8a; }
+    .vocab-ar { font-size: 0.85rem; color: var(--muted); }
+    .vocab-note { font-size: 0.78rem; color: var(--secondary); margin-top: 4px; font-weight: 600; }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn.secondary { background: var(--secondary); }
+    .btn.warning { background: var(--accent); color: #1e293b; }
+    .btn.success { background: var(--success); }
+    .btn.danger { background: var(--danger); }
+    .btn.outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+
+    .audio-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      margin-bottom: 14px; padding: 10px 14px;
+      background: #eff6ff; border-radius: 10px; border: 1px solid #bfdbfe;
+    }
+
+    .quiz-item {
+      padding: 14px; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 12px; background: #f8fafc;
+    }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .opt-btn {
+      padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
+      background: #fff; cursor: pointer; font-weight: 600;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .feedback { margin-top: 8px; font-size: 0.88rem; font-weight: 600; }
+
+    .guide-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .guide-box {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .guide-box label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: #1e3a8a; }
+    .guide-box input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; }
+
+    textarea#writingArea {
+      width: 100%; min-height: 130px; padding: 14px;
+      border: 2px solid #cbd5e1; border-radius: 10px;
+      font-size: 1rem; font-family: inherit; direction: ltr; text-align: left;
+    }
+    .checklist {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px; margin-top: 12px;
+    }
+    .check-item {
+      padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+      background: #f1f5f9; border: 1px solid var(--border);
+    }
+    .check-item.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .check-item.warn { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+    .can-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 10px; background: #f8fafc;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; font-size: 0.9rem; }
+    th { background: #eff6ff; color: #1e3a8a; }
+
+    .print-only { display: none; }
+    @media print {
+      header, .mode-bar, .seq-bar, .tabs, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .view { display: none !important; }
+      #dashboardView.view { display: block !important; }
+      .print-only { display: block !important; }
+      .card, .kpi-card { border: 1px solid #cbd5e1; box-shadow: none; }
+    }
+    .sig-row {
+      display: flex; justify-content: space-between; margin-top: 40px; padding: 0 20px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>1AM English App — v2.1 (لوحة التحكم والمنهاج الكامل)</h1>
+      <p>السنة الأولى متوسط في الجزائر — 3 محاور تفاعلية (2025/2026)</p>
+    </div>
+    <div class="stats">
+      <span class="badge xp">⭐ XP: <span id="xpCount">0</span></span>
+      <span class="badge">🏅 الشارات: <span id="badgeCount">0</span></span>
+      <span class="badge">💾 PWA Offline</span>
+    </div>
+  </div>
+</header>
+
+<div class="mode-bar no-print">
+  <button id="btnDash" class="mode-btn active" onclick="switchMode('dashboard')">📊 لوحة التحكم وتقرير التقدم</button>
+  <button id="btnStudy" class="mode-btn" onclick="switchMode('study')">📚 المحاور الدراسية (1AM)</button>
+</div>
+
+<div id="dashboardView" class="view active">
+  <div class="container">
+    <div class="print-only" style="text-align:center; border-bottom:2px solid #1e3a8a; padding-bottom:12px; margin-bottom:20px;">
+      <h2 style="margin:0; color:#1e3a8a;">تقرير تقدم التلميذ — اللغة الإنجليزية (السنة الأولى متوسط 1AM)</h2>
+      <p style="margin:6px 0 0;">المنهاج المحدّث 2025/2026 | التاريخ: <span id="reportDate"></span></p>
+      <p style="margin:6px 0 0; font-size:1.05rem;">
+        <strong>التلميذ(ة):</strong> <span id="printStudentName">غير محدد</span> &nbsp;|&nbsp;
+        <strong>القسم:</strong> <span id="printStudentClass">1AM</span>
+      </p>
+    </div>
+
+    <div class="card no-print">
+      <h2>بيانات التلميذ وطباعة التقرير</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+        <div class="guide-box" style="flex:1; min-width:200px;">
+          <label>اسم ولقب التلميذ(ة):</label>
+          <input id="studentName" type="text" placeholder="أدخل الاسم الكامل..." oninput="saveProfile()" />
+        </div>
+        <div class="guide-box" style="width:150px;">
+          <label>القسم:</label>
+          <input id="studentClass" type="text" value="1AM 1" oninput="saveProfile()" />
+        </div>
+        <button class="btn success" onclick="prepareAndPrint()">🖨️ طباعة / تصدير PDF (A4)</button>
+        <button class="btn danger" onclick="resetProgress()">🗑️ إعادة ضبط البيانات</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="num" id="kpiXP">0</div><div class="lbl">مجموع النقاط (XP)</div></div>
+      <div class="kpi-card"><div class="num" id="kpiBadges">0</div><div class="lbl">الشارات المكتسبة</div></div>
+      <div class="kpi-card"><div class="num" id="kpiAvg">0 / 20</div><div class="lbl">متوسط الاختبارات</div></div>
+      <div class="kpi-card"><div class="num" id="kpiMastery">0%</div><div class="lbl">نسبة الإتقان العامة</div></div>
+    </div>
+
+    <div class="card">
+      <h2>ملخص التقدم حسب المحاور الثلاثة</h2>
+      <table>
+        <thead>
+          <tr><th>المحور الدراسي</th><th>نتيجة الاختبار</th><th>التمارين الصحيحة</th><th>حالة التقييم</th><th class="no-print">إجراء</th></tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+      <div class="print-only sig-row">
+        <div>توقيع الأستاذ(ة): ............................</div>
+        <div>توقيع الولي: ............................</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="studyView" class="view">
+  <div class="seq-bar no-print">
+    <button class="seq-btn active" onclick="selectSequence('seq1', this)">
+      <strong>Sequence 1: Habits &amp; Preferences</strong><span>العادات اليومية • المضارع البسيط</span>
+    </button>
+    <button class="seq-btn" onclick="selectSequence('seq2', this)">
+      <strong>Sequence 2: School Life</strong><span>الحياة المدرسية • المضارع المستمر</span>
+    </button>
+    <button class="seq-btn" onclick="selectSequence('seq3', this)">
+      <strong>Sequence 3: Past Holidays &amp; Trips</strong><span>العطل الماضية • الماضي البسيط</span>
+    </button>
+  </div>
+
+  <div class="container">
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="openTab('vocab', this)">1. القاموس والمفردات</button>
+      <button class="tab-btn" onclick="openTab('grammar', this)">2. القواعد والممارسة</button>
+      <button class="tab-btn" onclick="openTab('pronounce', this)">3. مختبر النطق</button>
+      <button class="tab-btn" onclick="openTab('writing', this)">4. محرر الكتابة الذكي</button>
+      <button class="tab-btn" onclick="openTab('exam', this)">5. وضع الاختبار (Exam)</button>
+      <button class="tab-btn" onclick="openTab('assess', this)">6. التقييم الذاتي</button>
+    </nav>
+
+    <section id="vocab" class="panel active">
+      <div class="card">
+        <h2 id="vocabTitle">Get Ready &amp; My Pictionary</h2>
+        <div class="audio-bar">
+          <span>🔊 سرعة النطق:</span>
+          <select id="speechRate" style="padding:5px 8px; border-radius:6px; border:1px solid #93c5fd;">
+            <option value="0.75">بطيء (0.75x)</option>
+            <option value="1" selected>عادي (1x)</option>
+            <option value="1.2">سريع (1.2x)</option>
+          </select>
+        </div>
+        <div class="grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <section id="grammar" class="panel">
+      <div class="card"><h2 id="grammarTitle">My Grammar Tools</h2><div id="grammarTableWrap"></div></div>
+      <div class="card"><h3>I Practise — تمارين تفاعلية</h3><div id="grammarQuiz"></div></div>
+    </section>
+
+    <section id="pronounce" class="panel">
+      <div class="card"><h2>I Pronounce Lab — مختبر النطق</h2><div id="pronounceQuiz"></div></div>
+      <div class="card">
+        <h3>🎤 تحدي النطق (Speaking Check)</h3>
+        <p id="speakTarget" class="ltr" style="font-size:1.1rem; font-weight:700; color:#1e3a8a;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="speakText(currentSeq().speakSentence)">🔊 استمع للجملة</button>
+          <button class="btn secondary" onclick="startSpeakingCheck()">🎤 سجّل نطقك</button>
+        </div>
+        <div id="speechResult" class="feedback"></div>
+      </div>
+    </section>
+
+    <section id="writing" class="panel">
+      <div class="card">
+        <h2 id="writingTitle">I Think and Write</h2>
+        <div class="guide-grid no-print" id="writingGuides"></div>
+        <div class="no-print" style="margin-bottom:12px;">
+          <button class="btn secondary" onclick="generateDraft()">✨ توليد مسودة من اختياراتي</button>
+        </div>
+        <textarea id="writingArea" oninput="checkWriting()"></textarea>
+        <div class="checklist">
+          <div id="chkWords" class="check-item warn">عدد الكلمات: 0 / (25–30)</div>
+          <div id="chkCap" class="check-item warn">الحرف الكبير في البداية</div>
+          <div id="chkPunct" class="check-item warn">علامة الترقيم النهائية (. ? !)</div>
+          <div id="chkTense" class="check-item warn">استخدام زمن المحور</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam" class="panel">
+      <div class="card">
+        <h2 id="examTitle">Exam Mode</h2>
+        <div id="examText" class="quiz-item ltr"></div>
+        <div id="examQuestions"></div>
+        <button class="btn success" onclick="gradeExam()">✅ تصحيح الاختبار وحفظ النتيجة</button>
+        <div id="examScore" class="feedback" style="font-size:1.05rem; margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="assess" class="panel">
+      <div class="card"><h2>Now I Can — التقييم الذاتي</h2><div id="assessList"></div></div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const curriculum = {
+    seq1: {
+      short: 'Sequence 1: Habits & Preferences',
+      title: 'Sequence 1: Habits & Preferences',
+      vocab: [
+        { emoji: '⏰', en: 'Get up', ar: 'يستيقظ', note: 'Daily Routine' },
+        { emoji: '🪥', en: 'Brush my teeth', ar: 'أغسل أسناني', note: 'Daily Routine' },
+        { emoji: '🍳', en: 'Have breakfast', ar: 'أتناول الفطور', note: 'Daily Routine' },
+        { emoji: '📚', en: 'Do homework', ar: 'أنجز واجباتي', note: 'Daily Routine' },
+        { emoji: '⚽', en: 'Play football', ar: 'ألعب كرة القدم', note: 'Hobbies' },
+        { emoji: '🐱', en: 'Cat / Rabbit', ar: 'قط / أرنب', note: 'Pets' }
+      ],
+      grammarTitle: 'My Grammar Tools — المضارع البسيط (Simple Present)',
+      grammarRows: [
+        ['Simple Present', 'I/You/We/They + verb | He/She/It + verb + s/es/ies', 'I play. He plays. She studies.'],
+        ['Negative', "don't / doesn't + verb", "I don't watch TV late."],
+        ['Questions', 'Do / Does + subject + verb?', 'Do you get up early?']
+      ],
+      grammarQuiz: [
+        { q: 'Amal ______ up at 6:30 a.m. every day.', opts: ['get', 'gets', 'getting'], ans: 1 },
+        { q: 'I ______ like playing video games late.', opts: ["don't", "doesn't", "isn't"], ans: 0 },
+        { q: '______ he go to school on foot?', opts: ['Do', 'Does', 'Is'], ans: 1 }
+      ],
+      pronounceQuiz: [
+        { label: 'اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):', words: ['day', 'play', 'game', 'classroom'], ans: 3 },
+        { label: 'اختر الكلمة التي تنتهي بالصوت /ɪz/:', words: ['plays', 'writes', 'finishes', 'loves'], ans: 2 }
+      ],
+      speakSentence: 'I get up at six thirty and I brush my teeth every morning.',
+      writingTitle: 'I Think and Write — روتيني اليومي وهواياتي',
+      writingPlaceholder: 'My name is ... Every day, I get up at ...',
+      guides: [
+        { id: 'g1', label: 'الاسم والمدينة', placeholder: 'Amine from Setif', def: 'Amine from Setif' },
+        { id: 'g2', label: 'وقت الاستيقاظ', placeholder: '6:30 a.m.', def: '6:30 a.m.' },
+        { id: 'g3', label: 'نشاط بعد المدرسة', placeholder: 'read books', def: 'read books' }
+      ],
+      buildDraft: (v) => `Hello! I am ${v.g1}. Every day, I get up at ${v.g2}, have breakfast, and go to school. In the afternoon, I ${v.g3}. I love my daily routine!`,
+      tenseRegex: /\b(get|gets|wake|wakes|have|has|go|goes|play|plays|like|likes|love|read|brush|every day)\b/i,
+      tenseLabel: 'المضارع البسيط',
+      examText: '<strong>Reading Text:</strong><br>Amal lives in Setif. Every morning, she gets up at 6:30 a.m. and has breakfast at 7:00. She goes to school at 7:30 and loves reading books.',
+      examQuestions: [
+        { q: '1. Amal lives in Algiers. (True / False)', opts: ['True', 'False'], ans: 1, pts: 5 },
+        { q: '2. At what time does she get up?', opts: ['6:30 a.m.', '7:00 a.m.', '7:30 a.m.'], ans: 0, pts: 5 },
+        { q: '3. "She ______ her teeth."', opts: ['brush', 'brushes', 'brushing'], ans: 1, pts: 5 },
+        { q: '4. "love" is a synonym of:', opts: ['hate', 'like very much', 'sleep'], ans: 1, pts: 5 }
+      ],
+      assess: [
+        { text: 'أستطيع تسمية أنشطة الروتين اليومي.', target: 'vocab' },
+        { text: 'أستطيع تصريف الأفعال في المضارع البسيط.', target: 'grammar' },
+        { text: 'أستطيع كتابة فقرة عن روتيني اليومي.', target: 'writing' }
+      ]
+    },
+    seq2: {
+      short: 'Sequence 2: School Life',
+      title: 'Sequence 2: School Life',
+      vocab: [
+        { emoji: '🏫', en: 'Classroom', ar: 'القسم', note: 'Facility' },
+        { emoji: '📖', en: 'Library', ar: 'المكتبة', note: 'Facility' },
+        { emoji: '🍽️', en: 'Canteen', ar: 'المطعم', note: 'Facility' },
+        { emoji: '💻', en: 'Computer room', ar: 'قاعة الإعلام الآلي', note: 'Facility' },
+        { emoji: '📐', en: 'Math class', ar: 'حصة الرياضيات', note: 'Subject' },
+        { emoji: '🔬', en: 'Science lab', ar: 'مخبر العلوم', note: 'Subject' }
+      ],
+      grammarTitle: 'My Grammar Tools — المضارع المستمر (Present Continuous)',
+      grammarRows: [
+        ['Affirmative', 'am / is / are + verb + -ing + now/today', 'I am reading a book now.'],
+        ['Negative', "am not / isn't / aren't + verb + -ing", "They aren't shouting in class."],
+        ['Questions', 'What + are/is + subject + doing?', 'What are you doing now?']
+      ],
+      grammarQuiz: [
+        { q: 'I ______ studying English now.', opts: ['am', 'is', 'are'], ans: 0 },
+        { q: 'Look! My classmates ______ reading in the library.', opts: ['am', 'is', 'are'], ans: 2 },
+        { q: 'What are you ______ today?', opts: ['do', 'doing', 'does'], ans: 1 }
+      ],
+      pronounceQuiz: [
+        { label: 'اختر الكلمة التي تحتوي على الصوت /ŋ/:', words: ['using', 'book', 'pen', 'class'], ans: 0 },
+        { label: 'اختر الكلمة التي تحتوي على الصوت /dʒ/:', words: ['green', 'geography', 'gum', 'yes'], ans: 1 }
+      ],
+      speakSentence: 'I am in the classroom now and I am learning English.',
+      writingTitle: 'I Think and Write — ماذا أفعل الآن في المدرسة؟',
+      writingPlaceholder: 'I am in the classroom now. I am ...',
+      guides: [
+        { id: 'g1', label: 'أين أنت الآن؟', placeholder: 'classroom', def: 'classroom' },
+        { id: 'g2', label: 'ماذا تفعل؟', placeholder: 'learning English', def: 'learning English' },
+        { id: 'g3', label: 'ماذا يفعل زملاؤك؟', placeholder: 'reading books', def: 'reading books' }
+      ],
+      buildDraft: (v) => `Hello! I am in the ${v.g1} now. I am ${v.g2} with my teacher. My classmates are ${v.g3}. We are very happy at school today!`,
+      tenseRegex: /\b(am|is|are)\s+\w+ing\b|\b(now|today)\b/i,
+      tenseLabel: 'المضارع المستمر',
+      examText: '<strong>Reading Text:</strong><br>Today, Younes is in the library with his classmates. He is reading a science book now. His friends are writing notes.',
+      examQuestions: [
+        { q: '1. Younes is in the canteen now. (True / False)', opts: ['True', 'False'], ans: 1, pts: 5 },
+        { q: '2. What is Younes doing?', opts: ['Playing football', 'Reading a science book', 'Sleeping'], ans: 1, pts: 5 },
+        { q: '3. "They ______ writing notes now."', opts: ['is', 'am', 'are'], ans: 2, pts: 5 },
+        { q: '4. Opposite of "quiet" is:', opts: ['noisy', 'clean', 'nice'], ans: 0, pts: 5 }
+      ],
+      assess: [
+        { text: 'أستطيع تسمية مرافق المدرسة.', target: 'vocab' },
+        { text: 'أستطيع استخدام المضارع المستمر.', target: 'grammar' },
+        { text: 'أستطيع كتابة فقرة عن نشاطي الصفي.', target: 'writing' }
+      ]
+    },
+    seq3: {
+      short: 'Sequence 3: Past Holidays & Trips',
+      title: 'Sequence 3: Past Holidays & Trips',
+      vocab: [
+        { emoji: '🧳', en: 'Suitcase', ar: 'حقيبة سفر', note: 'Travel' },
+        { emoji: '🛂', en: 'Passport', ar: 'جواز سفر', note: 'Travel' },
+        { emoji: '☀️', en: 'Sun → Sunny', ar: 'شمس ← مشمس', note: 'Weather' },
+        { emoji: '💨', en: 'Wind → Windy', ar: 'رياح ← عاصف', note: 'Weather' },
+        { emoji: '🌉', en: 'Bridges', ar: 'جسور', note: 'Landmark' },
+        { emoji: '✨', en: 'Amazing', ar: 'مذهل', note: 'Adj.' }
+      ],
+      grammarTitle: 'My Grammar Tools — الماضي البسيط (Past Simple)',
+      grammarRows: [
+        ['To be', 'was / were', 'The weather was sunny.'],
+        ['Regular Verbs', 'Verb + -ed', 'visit → visited | stay → stayed'],
+        ['Irregular Verbs', 'go → went | have → had', 'I went to Constantine.']
+      ],
+      grammarQuiz: [
+        { q: 'Yesterday, we ______ to Algiers by train.', opts: ['go', 'went', 'going'], ans: 1 },
+        { q: 'The weather ______ very sunny last weekend.', opts: ['were', 'is', 'was'], ans: 2 },
+        { q: 'She ______ visit the museum yesterday.', opts: ["didn't", "don't", "wasn't"], ans: 0 }
+      ],
+      pronounceQuiz: [
+        { label: 'اختر الكلمة المختلفة في نطق (-ed):', words: ['visited', 'wanted', 'played', 'started'], ans: 2 },
+        { label: 'اختر صفة الطقس:', words: ['wind', 'sunny', 'fog', 'rain'], ans: 1 }
+      ],
+      speakSentence: 'How was the weather? It was sunny and amazing.',
+      writingTitle: 'I Think and Write — عطلتي الماضية (My Last Holiday)',
+      writingPlaceholder: 'Last holiday, I went to ...',
+      guides: [
+        { id: 'g1', label: 'الوجهة', placeholder: 'Jijel', def: 'Jijel' },
+        { id: 'g2', label: 'النقل والطقس', placeholder: 'by car and it was sunny', def: 'by car and it was sunny' },
+        { id: 'g3', label: 'الإقامة', placeholder: 'a nice hotel', def: 'a nice hotel' }
+      ],
+      buildDraft: (v) => `Last holiday, I went to ${v.g1} with my family ${v.g2}. We stayed in ${v.g3}, visited amazing places, and took lovely photos. It was fantastic!`,
+      tenseRegex: /\b(was|were|went|visited|stayed|ate|saw|took|played|had|did|didn't)\b/i,
+      tenseLabel: 'الماضي البسيط',
+      examText: '<strong>Reading Text:</strong><br>Last summer, Amine went to Constantine with his family by car. The weather was sunny and warm. They visited the famous bridges.',
+      examQuestions: [
+        { q: '1. Amine went to Constantine last winter. (True / False)', opts: ['True', 'False'], ans: 1, pts: 5 },
+        { q: '2. How was the weather?', opts: ['Rainy', 'Sunny and warm', 'Foggy'], ans: 1, pts: 5 },
+        { q: '3. Negative form of "visited":', opts: ["didn't visited", "didn't visit", "don't visit"], ans: 1, pts: 5 },
+        { q: '4. "delicious" is a synonym of:', opts: ['tasty', 'bad', 'cold'], ans: 0, pts: 5 }
+      ],
+      assess: [
+        { text: 'أستطيع استخدام مفردات الطقس والمعالم.', target: 'vocab' },
+        { text: 'أستطيع تصريف الأفعال في الماضي البسيط.', target: 'grammar' },
+        { text: 'أستطيع كتابة فقرة عن عطلتي الماضية.', target: 'writing' }
+      ]
+    }
+  };
+
+  const defaultStore = {
+    name: '', cls: '1AM 1', xp: 0, badges: 0,
+    seq: { seq1: { correct: 0, exam: null }, seq2: { correct: 0, exam: null }, seq3: { correct: 0, exam: null } }
+  };
+  let store = JSON.parse(localStorage.getItem('1am_store_v21') || 'null') || structuredClone(defaultStore);
+  let activeSeqKey = 'seq1';
+  let examAnswers = {};
+
+  function saveStore() { localStorage.setItem('1am_store_v21', JSON.stringify(store)); updateHeaderAndDashboard(); }
+  function currentSeq() { return curriculum[activeSeqKey]; }
+  function addXP(pts) { store.xp += pts; saveStore(); }
+  function addBadge() { store.badges += 1; saveStore(); }
+  function saveProfile() { store.name = document.getElementById('studentName').value; store.cls = document.getElementById('studentClass').value; saveStore(); }
+
+  function resetProgress() {
+    if (!confirm('هل تريد مسح جميع النقاط ونتائج الاختبارات؟')) return;
+    store = structuredClone(defaultStore);
+    saveStore();
+    document.getElementById('studentName').value = '';
+    document.getElementById('studentClass').value = '1AM 1';
+  }
+
+  function switchMode(mode) {
+    document.getElementById('dashboardView').classList.toggle('active', mode === 'dashboard');
+    document.getElementById('studyView').classList.toggle('active', mode === 'study');
+    document.getElementById('btnDash').classList.toggle('active', mode === 'dashboard');
+    document.getElementById('btnStudy').classList.toggle('active', mode === 'study');
+    if (mode === 'dashboard') updateHeaderAndDashboard();
+  }
+
+  function updateHeaderAndDashboard() {
+    document.getElementById('xpCount').textContent = store.xp;
+    document.getElementById('badgeCount').textContent = store.badges;
+    document.getElementById('kpiXP').textContent = store.xp;
+    document.getElementById('kpiBadges').textContent = store.badges;
+    const exams = Object.values(store.seq).map(s => s.exam).filter(v => v !== null);
+    document.getElementById('kpiAvg').textContent = `${exams.length ? (exams.reduce((a, b) => a + b, 0) / exams.length).toFixed(1) : '0'} / 20`;
+    document.getElementById('kpiMastery').textContent = `${Math.min(100, Math.round((exams.length / 3) * 60 + Math.min(40, store.xp / 5)))}%`;
+    document.getElementById('summaryTableBody').innerHTML = ['seq1', 'seq2', 'seq3'].map(k => {
+      const d = store.seq[k];
+      const st = d.exam === null ? 'قيد الدراسة' : (d.exam >= 15 ? 'ممتاز 🌟' : d.exam >= 10 ? 'متحكم ✅' : 'يحتاج دعمًا 🆘');
+      return `<tr><td><strong>${curriculum[k].short}</strong></td><td>${d.exam !== null ? d.exam + ' / 20' : 'لم يُنجز'}</td><td>${d.correct}</td><td>${st}</td><td class="no-print"><button class="btn outline" onclick="jumpToSeq('${k}')">فتح</button></td></tr>`;
+    }).join('');
+  }
+
+  function jumpToSeq(k) {
+    activeSeqKey = k;
+    switchMode('study');
+    const idx = ['seq1', 'seq2', 'seq3'].indexOf(k);
+    document.querySelectorAll('.seq-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    renderAll();
+  }
+
+  function prepareAndPrint() {
+    document.getElementById('reportDate').textContent = new Date().toLocaleDateString('ar-DZ');
+    document.getElementById('printStudentName').textContent = store.name.trim() || 'غير محدد';
+    document.getElementById('printStudentClass').textContent = store.cls.trim() || '1AM';
+    window.print();
+  }
+
+  function selectSequence(key, btn) {
+    activeSeqKey = key;
+    document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = Number(document.getElementById('speechRate').value || 1);
+    window.speechSynthesis.speak(u);
+  }
+
+  function startSpeakingCheck() {
+    const out = document.getElementById('speechResult');
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { out.textContent = 'متصفحك لا يدعم التعرف على الصوت.'; return; }
+    const rec = new SR(); rec.lang = 'en-US'; out.textContent = '🎧 جاري الاستماع...';
+    rec.onresult = (e) => { out.textContent = `سمعتُ: "${e.results[0][0].transcript}" — ممتاز! +15 XP`; out.style.color = 'var(--success)'; addXP(15); };
+    rec.start();
+  }
+
+  function renderAll() {
+    const s = currentSeq(); examAnswers = {};
+    document.getElementById('vocabTitle').textContent = `Get Ready — ${s.title}`;
+    document.getElementById('vocabGrid').innerHTML = s.vocab.map(v => `<div class="vocab-card" onclick="speakText('${v.en.replace('→', ', ')}'); addXP(2);"><div class="vocab-emoji">${v.emoji}</div><div class="vocab-en ltr">${v.en}</div><div class="vocab-ar">${v.ar}</div><div class="vocab-note">${v.note}</div></div>`).join('');
+    document.getElementById('grammarTitle').textContent = s.grammarTitle;
+    document.getElementById('grammarTableWrap').innerHTML = `<table><thead><tr><th>القاعدة</th><th>الصيغة</th><th>أمثلة</th></tr></thead><tbody>${s.grammarRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="ltr">${r[1]}</td><td class="ltr">${r[2]}</td></tr>`).join('')}</tbody></table>`;
+    document.getElementById('grammarQuiz').innerHTML = s.grammarQuiz.map((item, idx) => `<div class="quiz-item" id="gq-${idx}"><div class="ltr"><strong>Q${idx + 1}:</strong> ${item.q}</div><div class="options ltr">${item.opts.map((opt, oi) => `<button class="opt-btn" onclick="checkQuiz('gq-${idx}', ${oi}, ${item.ans}, this)">${opt}</button>`).join('')}</div><div class="feedback"></div></div>`).join('');
+    document.getElementById('pronounceQuiz').innerHTML = s.pronounceQuiz.map((p, idx) => `<div class="quiz-item" id="pq-${idx}"><div><strong>${p.label}</strong></div><div class="options ltr">${p.words.map((w, wi) => `<button class="opt-btn" onclick="speakText('${w}'); checkQuiz('pq-${idx}', ${wi}, ${p.ans}, this)">🔊 ${w}</button>`).join('')}</div><div class="feedback"></div></div>`).join('');
+    document.getElementById('speakTarget').textContent = `"${s.speakSentence}"`;
+    document.getElementById('speechResult').textContent = '';
+    document.getElementById('writingTitle').textContent = s.writingTitle;
+    document.getElementById('writingArea').placeholder = s.writingPlaceholder;
+    document.getElementById('writingArea').value = '';
+    document.getElementById('writingGuides').innerHTML = s.guides.map(g => `<div class="guide-box"><label>${g.label}</label><input id="${g.id}" type="text" placeholder="${g.placeholder}" /></div>`).join('');
+    checkWriting();
+    document.getElementById('examTitle').textContent = `Exam Mode — ${s.title} (20 نقطة)`;
+    document.getElementById('examText').innerHTML = s.examText;
+    document.getElementById('examQuestions').innerHTML = s.examQuestions.map((item, idx) => `<div class="quiz-item"><div class="ltr"><strong>${item.q}</strong> (${item.pts} pts)</div><div class="options ltr">${item.opts.map((opt, oi) => `<button class="opt-btn" onclick="selectExam(${idx}, ${oi}, this)">${opt}</button>`).join('')}</div></div>`).join('');
+    document.getElementById('examScore').textContent = '';
+    const tabMap = ['vocab','grammar','pronounce','writing'];
+    document.getElementById('assessList').innerHTML = s.assess.map((a, idx) => `<div class="can-row"><span><strong>${idx + 1}.</strong> ${a.text}</span><div style="display:flex; gap:8px;"><button class="btn success" onclick="addBadge(); addXP(15); alert('حصلت على شارة الإتقان +15 XP');">✅ نعم</button><button class="btn warning" onclick="addXP(5); openTab('${a.target}', document.querySelectorAll('.tab-btn')[${tabMap.indexOf(a.target)}]);">🆘 لا (Support me)</button></div></div>`).join('');
+  }
+
+  function checkQuiz(containerId, chosen, correct, btn) {
+    const box = document.getElementById(containerId);
+    const buttons = box.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+    const fb = box.querySelector('.feedback');
+    if (chosen === correct) { btn.classList.add('correct'); fb.textContent = '✅ إجابة صحيحة! +10 XP'; fb.style.color = 'var(--success)'; store.seq[activeSeqKey].correct += 1; addXP(10); }
+    else { btn.classList.add('wrong'); buttons[correct].classList.add('correct'); fb.textContent = '❌ إجابة خاطئة.'; fb.style.color = 'var(--danger)'; }
+  }
+
+  function generateDraft() {
+    const s = currentSeq(); const vals = {};
+    s.guides.forEach(g => { vals[g.id] = document.getElementById(g.id).value.trim() || g.def; });
+    document.getElementById('writingArea').value = s.buildDraft(vals);
+    checkWriting(); addXP(5);
+  }
+
+  function checkWriting() {
+    const s = currentSeq(); const text = document.getElementById('writingArea').value.trim();
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    const cW = document.getElementById('chkWords'); cW.textContent = `عدد الكلمات: ${words} / (25–30)`; cW.className = 'check-item ' + (words >= 25 && words <= 30 ? 'ok' : 'warn');
+    const cC = document.getElementById('chkCap'); const hC = text.length > 0 && text[0] === text[0].toUpperCase() && /[A-Z]/.test(text[0]); cC.textContent = hC ? 'الحرف الكبير: ممتاز' : 'ابدأ بحرف كبير (A-Z)'; cC.className = 'check-item ' + (hC ? 'ok' : 'warn');
+    const cP = document.getElementById('chkPunct'); const hP = /[.?!]$/.test(text); cP.textContent = hP ? 'علامة الترقيم: موجودة' : 'أضف (. ? !) في النهاية'; cP.className = 'check-item ' + (hP ? 'ok' : 'warn');
+    const cT = document.getElementById('chkTense'); const hT = s.tenseRegex.test(text); cT.textContent = hT ? `${s.tenseLabel}: مستخدم` : `استخدم ${s.tenseLabel}`; cT.className = 'check-item ' + (hT ? 'ok' : 'warn');
+  }
+
+  function selectExam(qIdx, optIdx, btn) {
+    examAnswers[qIdx] = optIdx;
+    btn.parentElement.querySelectorAll('.opt-btn').forEach(b => { b.style.borderColor = '#cbd5e1'; b.style.background = '#fff'; });
+    btn.style.borderColor = 'var(--primary)'; btn.style.background = '#eff6ff';
+  }
+
+  function gradeExam() {
+    let score = 0; currentSeq().examQuestions.forEach((item, idx) => { if (examAnswers[idx] === item.ans) score += item.pts; });
+    store.seq[activeSeqKey].exam = score;
+    const el = document.getElementById('examScore'); el.textContent = `نتيجتك وحُفظت في لوحة التحكم: ${score} / 20`;
+    el.style.color = score >= 10 ? 'var(--success)' : 'var(--danger)';
+    if (score >= 15) { addBadge(); addXP(25); } else { saveStore(); }
+  }
+
+  document.getElementById('studentName').value = store.name;
+  document.getElementById('studentClass').value = store.cls;
+  updateHeaderAndDashboard();
+  renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
