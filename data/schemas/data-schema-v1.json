@@ -1,0 +1,813 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://1am-english-app.local/schemas/data-schema-v1.json",
+  "title": "1AM English Course Schema",
+  "description": "Unified educational content schema for the 1AM English learning platform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "courseId",
+    "title",
+    "subject",
+    "gradeLevel",
+    "language",
+    "contentVersion",
+    "sequences"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "courseId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "title": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "subject": {
+      "type": "string",
+      "const": "english"
+    },
+    "gradeLevel": {
+      "type": "string",
+      "const": "1AM"
+    },
+    "language": {
+      "type": "string",
+      "const": "en"
+    },
+    "contentVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "$ref": "#/$defs/localizedText"
+    },
+    "curriculumReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "documentTitle": {
+          "type": "string"
+        },
+        "documentYear": {
+          "type": "integer"
+        },
+        "authority": {
+          "type": "string"
+        },
+        "referenceNotes": {
+          "type": "string"
+        }
+      }
+    },
+    "sequences": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/sequence"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "sequenceId": {
+                "const": "sequence-1"
+              }
+            },
+            "required": ["sequenceId"]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "sequenceId": {
+                "const": "sequence-2"
+              }
+            },
+            "required": ["sequenceId"]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "sequenceId": {
+                "const": "sequence-3"
+              }
+            },
+            "required": ["sequenceId"]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en"],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ar": {
+          "type": "string"
+        }
+      }
+    },
+    "skill": {
+      "type": "string",
+      "enum": [
+        "listening",
+        "speaking",
+        "reading",
+        "writing"
+      ]
+    },
+    "resourceType": {
+      "type": "string",
+      "enum": [
+        "vocabulary",
+        "grammar",
+        "pronunciation",
+        "text",
+        "audio",
+        "language_function"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId",
+        "type",
+        "title"
+      ],
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"
+        },
+        "type": {
+          "$ref": "#/$defs/resourceType"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value"],
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "meaning": {
+                "$ref": "#/$defs/localizedText"
+              },
+              "example": {
+                "type": "string"
+              },
+              "phonetic": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "content": {
+          "type": "string"
+        },
+        "media": {
+          "$ref": "#/$defs/media"
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mediaType", "src"],
+      "properties": {
+        "mediaType": {
+          "type": "string",
+          "enum": [
+            "audio",
+            "image",
+            "video"
+          ]
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alt": {
+          "type": "string"
+        },
+        "transcript": {
+          "type": "string"
+        },
+        "offlineRequired": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "learningOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcomeId",
+        "description",
+        "skills"
+      ],
+      "properties": {
+        "outcomeId": {
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        },
+        "successIndicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supportLevel": {
+      "type": "string",
+      "enum": [
+        "recognition",
+        "guided-comprehension",
+        "controlled-practice",
+        "guided-production",
+        "independent-production",
+        "self-assessment"
+      ]
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "correct": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "incorrect": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "message"
+            ],
+            "properties": {
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "message": {
+                "$ref": "#/$defs/localizedText"
+              }
+            }
+          }
+        },
+        "explanation": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "example": {
+          "type": "string"
+        },
+        "retryAllowed": {
+          "type": "boolean",
+          "default": true
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "masteryCriteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterionType"
+      ],
+      "properties": {
+        "criterionType": {
+          "type": "string",
+          "enum": [
+            "correct-answer",
+            "minimum-score",
+            "rubric",
+            "completion",
+            "teacher-review",
+            "self-reflection"
+          ]
+        },
+        "minimumScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimumItems": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rubric": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion",
+              "description"
+            ],
+            "properties": {
+              "criterion": {
+                "type": "string"
+              },
+              "description": {
+                "$ref": "#/$defs/localizedText"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "choiceOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "optionId",
+        "text"
+      ],
+      "properties": {
+        "optionId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "media": {
+          "$ref": "#/$defs/media"
+        }
+      }
+    },
+    "activityInteraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "responseType"
+      ],
+      "properties": {
+        "responseType": {
+          "type": "string",
+          "enum": [
+            "single-choice",
+            "multiple-choice",
+            "fill-blank",
+            "matching",
+            "ordering",
+            "short-text",
+            "long-text",
+            "audio-recording",
+            "self-assessment"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/choiceOption"
+          }
+        },
+        "prompt": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "expectedAnswer": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array"
+          ]
+        },
+        "acceptedAnswers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caseSensitive": {
+          "type": "boolean",
+          "default": false
+        },
+        "allowPartialCredit": {
+          "type": "boolean",
+          "default": false
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "xpPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "completionPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "firstTryBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "correctionBonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxPointsPerActivity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "awardOnCompletion": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activityId",
+        "title",
+        "objective",
+        "skills",
+        "supportLevel",
+        "activityType",
+        "interaction",
+        "feedback",
+        "masteryCriteria"
+      ],
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,100}$"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "objective": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "instructions": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        },
+        "resourceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "supportLevel": {
+          "$ref": "#/$defs/supportLevel"
+        },
+        "activityType": {
+          "type": "string",
+          "enum": [
+            "recognition",
+            "listening-comprehension",
+            "oral-interaction",
+            "reading-comprehension",
+            "grammar-practice",
+            "vocabulary-practice",
+            "pronunciation-practice",
+            "guided-writing",
+            "independent-writing",
+            "self-assessment",
+            "integrated-assessment",
+            "remediation"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "media": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/media"
+              }
+            },
+            "example": {
+              "type": "string"
+            }
+          }
+        },
+        "interaction": {
+          "$ref": "#/$defs/activityInteraction"
+        },
+        "feedback": {
+          "$ref": "#/$defs/feedback"
+        },
+        "masteryCriteria": {
+          "$ref": "#/$defs/masteryCriteria"
+        },
+        "xpPolicy": {
+          "$ref": "#/$defs/xpPolicy"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "learningStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stageId",
+        "title",
+        "stageOrder",
+        "activities"
+      ],
+      "properties": {
+        "stageId": {
+          "type": "string",
+          "enum": [
+            "get-ready",
+            "listen-interact",
+            "listen-consider",
+            "read-interpret",
+            "read-consider",
+            "write-together",
+            "write-alone",
+            "check-progress",
+            "remediation"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "stageOrder": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
+        }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequenceId",
+        "title",
+        "sequenceOrder",
+        "targetTextType",
+        "learningOutcomes",
+        "resources",
+        "learningStages"
+      ],
+      "properties": {
+        "sequenceId": {
+          "type": "string",
+          "enum": [
+            "sequence-1",
+            "sequence-2",
+            "sequence-3"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "sequenceOrder": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "targetTextType": {
+          "type": "string",
+          "enum": [
+            "descriptive",
+            "narrative"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "learningOutcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/learningOutcome"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "learningStages": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/learningStage"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "get-ready"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "listen-interact"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "listen-consider"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "read-interpret"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "read-consider"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "write-together"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "write-alone"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "check-progress"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "stageId": {
+                    "const": "remediation"
+                  }
+                },
+                "required": ["stageId"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

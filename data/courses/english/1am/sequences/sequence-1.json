@@ -1,0 +1,212 @@
+{
+  "sequenceId": "sequence-1",
+  "title": {
+    "en": "Habits & Preferences",
+    "ar": "العادات والتفضيلات"
+  },
+  "sequenceOrder": 1,
+  "targetTextType": "descriptive",
+  "description": {
+    "en": "Talk and write about daily habits and personal preferences.",
+    "ar": "التحدث والكتابة عن العادات اليومية والتفضيلات الشخصية."
+  },
+  "learningOutcomes": [
+    {
+      "outcomeId": "s1-outcome-daily-routines",
+      "description": {
+        "en": "Identify and understand simple descriptions of daily routines.",
+        "ar": "التعرف على أوصاف بسيطة للروتين اليومي وفهمها."
+      },
+      "skills": [
+        "reading"
+      ],
+      "successIndicators": [
+        "Identifies the routine described in a short sentence."
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resourceId": "res-s1-present-simple",
+      "type": "grammar",
+      "title": {
+        "en": "Present Simple",
+        "ar": "المضارع البسيط"
+      },
+      "description": {
+        "en": "The present simple is used for habits and routines.",
+        "ar": "يُستعمل المضارع البسيط للتعبير عن العادات والروتين."
+      },
+      "content": "Affirmative: I get up at seven. Negative: I do not get up at six. Question: Do you get up early?",
+      "tags": [
+        "grammar",
+        "daily-routines"
+      ]
+    }
+  ],
+  "learningStages": [
+    {
+      "stageId": "get-ready",
+      "title": {
+        "en": "Get Ready",
+        "ar": "استعد"
+      },
+      "stageOrder": 1,
+      "activities": [
+        {
+          "activityId": "s1-habits-frequency-01",
+          "title": {
+            "en": "Recognising a daily habit",
+            "ar": "التعرف على عادة يومية"
+          },
+          "objective": {
+            "en": "Identify a sentence describing a daily routine.",
+            "ar": "تحديد جملة تصف روتيناً يومياً."
+          },
+          "instructions": {
+            "en": "Choose the sentence that describes a daily habit.",
+            "ar": "اختر الجملة التي تصف عادة يومية."
+          },
+          "skills": [
+            "reading"
+          ],
+          "resourceIds": [
+            "res-s1-present-simple"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "recognition",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "Which sentence describes a daily habit?",
+              "ar": "أي جملة تصف عادة يومية؟"
+            },
+            "options": [
+              {
+                "optionId": "a",
+                "text": "I get up at seven every day."
+              },
+              {
+                "optionId": "b",
+                "text": "I visited my uncle yesterday."
+              },
+              {
+                "optionId": "c",
+                "text": "I am playing now."
+              }
+            ],
+            "expectedAnswer": "a",
+            "caseSensitive": false
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct. This sentence describes a daily routine.",
+              "ar": "صحيح. هذه الجملة تصف روتيناً يومياً."
+            },
+            "incorrect": {
+              "en": "Look for the sentence that describes something done regularly.",
+              "ar": "ابحث عن الجملة التي تصف شيئاً يحدث بانتظام."
+            },
+            "hints": [
+              {
+                "level": 1,
+                "message": {
+                  "en": "Look for the words every day.",
+                  "ar": "ابحث عن عبارة كل يوم."
+                }
+              }
+            ],
+            "retryAllowed": true,
+            "maxAttempts": 3
+          },
+          "masteryCriteria": {
+            "criterionType": "correct-answer"
+          },
+          "xpPolicy": {
+            "completionPoints": 5,
+            "firstTryBonus": 2,
+            "awardOnCompletion": true
+          },
+          "estimatedMinutes": 2,
+          "tags": [
+            "habits",
+            "present-simple",
+            "recognition"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "listen-interact",
+      "title": {
+        "en": "Listen & Interact",
+        "ar": "استمع وتفاعل"
+      },
+      "stageOrder": 2,
+      "activities": []
+    },
+    {
+      "stageId": "listen-consider",
+      "title": {
+        "en": "Listen & Consider",
+        "ar": "استمع وتأمل"
+      },
+      "stageOrder": 3,
+      "activities": []
+    },
+    {
+      "stageId": "read-interpret",
+      "title": {
+        "en": "Read & Interpret",
+        "ar": "اقرأ وافهم"
+      },
+      "stageOrder": 4,
+      "activities": []
+    },
+    {
+      "stageId": "read-consider",
+      "title": {
+        "en": "Read & Consider",
+        "ar": "اقرأ وتأمل"
+      },
+      "stageOrder": 5,
+      "activities": []
+    },
+    {
+      "stageId": "write-together",
+      "title": {
+        "en": "Write Together",
+        "ar": "اكتب معنا"
+      },
+      "stageOrder": 6,
+      "activities": []
+    },
+    {
+      "stageId": "write-alone",
+      "title": {
+        "en": "Write Alone",
+        "ar": "اكتب بمفردك"
+      },
+      "stageOrder": 7,
+      "activities": []
+    },
+    {
+      "stageId": "check-progress",
+      "title": {
+        "en": "Check Progress",
+        "ar": "تحقق من تقدمك"
+      },
+      "stageOrder": 8,
+      "activities": []
+    },
+    {
+      "stageId": "remediation",
+      "title": {
+        "en": "Remediation",
+        "ar": "المعالجة"
+      },
+      "stageOrder": 9,
+      "activities": []
+    }
+  ]
+}
