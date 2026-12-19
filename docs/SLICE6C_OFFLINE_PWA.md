@@ -36,7 +36,7 @@ To release a future cache version, increment the relevant cache name in `sw-v1.j
 
 The independent `tests/pwa-offline-6c.test.js` verifies the manifest and icons, all three versioned caches, the complete app/course precache paths, absence of storage-destructive APIs in the worker, registration and offline UI wiring, and absence of external font/CDN dependencies.
 
-Final test and GitHub Actions results are recorded below after the branch CI run completes.
+Final verification on the implementation commit (GitHub Actions Run #12, commit `75830fd342d630585ebd90a98c1f6b36ee9639c2`): `npm test` completed with **54 tests, 54 passed, 0 failed, 0 skipped**. GitHub Actions conclusion: **success**. The final documentation-only commit is separately checked by the push workflow.
 
 ## Manual offline test
 
