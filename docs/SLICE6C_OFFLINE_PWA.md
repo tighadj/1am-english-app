@@ -21,7 +21,7 @@ Other same-origin GET requests use Network-First with cache fallback. If a reque
 
 ## Safe activation and storage preservation
 
-The worker installs only after both application-shell and course precaches complete. During activation it verifies that all three new cache namespaces can be opened, claims clients, then removes only obsolete caches belonging to these three versioned cache families. It does not enumerate, open, migrate, clear, or delete any learner database or browser storage.
+The worker installs only after both application-shell and course precaches complete. During activation it verifies that the app-shell and course caches contain their complete precache sets and that the media cache can be opened, claims clients, then removes only obsolete caches belonging to these three versioned cache families. It does not enumerate, open, migrate, clear, or delete any learner database or browser storage.
 
 To release a future cache version, increment the relevant cache name in `sw-v1.js`. Keep the cache families independent so course and media lifecycles can evolve separately.
 
