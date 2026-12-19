@@ -1,0 +1,1141 @@
+{
+  "sequenceId": "sequence-3",
+  "title": {
+    "en": "Past Holidays & Trips",
+    "ar": "العطل والرحلات الماضية"
+  },
+  "sequenceOrder": 3,
+  "targetTextType": "narrative",
+  "description": {
+    "en": "Talk and write about past holidays, trips, places and weather.",
+    "ar": "التحدث والكتابة عن العطل والرحلات الماضية والأماكن والطقس."
+  },
+  "learningOutcomes": [
+    {
+      "outcomeId": "s3-outcome-reading",
+      "description": {
+        "en": "Understand a short account of a past trip and identify its place and weather details.",
+        "ar": "فهم سرد قصير عن رحلة ماضية وتحديد المكان وتفاصيل الطقس."
+      },
+      "skills": [
+        "reading"
+      ],
+      "successIndicators": [
+        "Answers the questions attached to the sequence reading passage."
+      ]
+    },
+    {
+      "outcomeId": "s3-outcome-speaking",
+      "description": {
+        "en": "Say the model sentence provided for the sequence.",
+        "ar": "نطق الجملة النموذجية المقدمة للمحور."
+      },
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "outcomeId": "s3-outcome-writing",
+      "description": {
+        "en": "Write a short paragraph about past holidays & trips.",
+        "ar": "كتابة فقرة قصيرة حول العطل والرحلات الماضية."
+      },
+      "skills": [
+        "writing"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resourceId": "res-s3-vocabulary",
+      "type": "vocabulary",
+      "title": {
+        "en": "Vocabulary",
+        "ar": "المفردات"
+      },
+      "description": {
+        "en": "Vocabulary cards and their meanings as presented in the original app.",
+        "ar": "بطاقات المفردات ومعانيها كما وردت في التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "🧳 Suitcase",
+          "meaning": {
+            "en": "حقيبة سفر",
+            "ar": "حقيبة سفر"
+          },
+          "notes": "Travel"
+        },
+        {
+          "value": "🛂 Passport",
+          "meaning": {
+            "en": "جواز سفر",
+            "ar": "جواز سفر"
+          },
+          "notes": "Travel"
+        },
+        {
+          "value": "☀️ Sun → Sunny",
+          "meaning": {
+            "en": "شمس ← مشمس",
+            "ar": "شمس ← مشمس"
+          },
+          "notes": "Weather"
+        },
+        {
+          "value": "💨 Wind → Windy",
+          "meaning": {
+            "en": "رياح ← عاصف",
+            "ar": "رياح ← عاصف"
+          },
+          "notes": "Weather"
+        },
+        {
+          "value": "🌉 Bridges",
+          "meaning": {
+            "en": "جسور",
+            "ar": "جسور"
+          },
+          "notes": "Landmark"
+        },
+        {
+          "value": "✨ Amazing",
+          "meaning": {
+            "en": "مذهل",
+            "ar": "مذهل"
+          },
+          "notes": "Adj."
+        }
+      ],
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "resourceId": "res-s3-grammar",
+      "type": "grammar",
+      "title": {
+        "en": "Grammar reference",
+        "ar": "مرجع القواعد"
+      },
+      "description": {
+        "en": "Grammar forms and examples from the original app.",
+        "ar": "صيغ القواعد والأمثلة الواردة في التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "To be: was / were",
+          "example": "The weather was sunny."
+        },
+        {
+          "value": "Regular Verbs: Verb + -ed",
+          "example": "visit → visited | stay → stayed"
+        },
+        {
+          "value": "Irregular Verbs: go → went | have → had",
+          "example": "I went to Constantine."
+        }
+      ],
+      "tags": [
+        "grammar"
+      ]
+    },
+    {
+      "resourceId": "res-s3-pronunciation",
+      "type": "pronunciation",
+      "title": {
+        "en": "Pronunciation practice",
+        "ar": "التدرب على النطق"
+      },
+      "description": {
+        "en": "Sound and word selection prompts from the original app.",
+        "ar": "تعليمات اختيار الكلمات والأصوات من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "اختر الكلمة المختلفة في نطق (-ed):",
+          "notes": "visited | wanted | played | started; correct option: played"
+        },
+        {
+          "value": "اختر صفة الطقس:",
+          "notes": "wind | sunny | fog | rain; correct option: sunny"
+        }
+      ],
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "resourceId": "res-s3-reading-text",
+      "type": "text",
+      "title": {
+        "en": "Reading text",
+        "ar": "نص القراءة"
+      },
+      "description": {
+        "en": "The reading passage used in Exam Mode.",
+        "ar": "نص القراءة المستخدم في وضع الاختبار."
+      },
+      "content": "Last summer, Amine went to Constantine with his family by car. The weather was sunny and warm. They visited the famous bridges.",
+      "tags": [
+        "reading",
+        "exam"
+      ]
+    },
+    {
+      "resourceId": "res-s3-writing-guides",
+      "type": "language_function",
+      "title": {
+        "en": "Writing prompt and guides",
+        "ar": "موضوع الكتابة وإرشاداته"
+      },
+      "description": {
+        "en": "Writing title, placeholder and guide labels/defaults from the original app.",
+        "ar": "عنوان الكتابة والنص الإرشادي وتسميات خانات المساعدة من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "الوجهة",
+          "meaning": {
+            "en": "الوجهة",
+            "ar": "الوجهة"
+          },
+          "notes": "placeholder: Jijel; default: Jijel"
+        },
+        {
+          "value": "النقل والطقس",
+          "meaning": {
+            "en": "النقل والطقس",
+            "ar": "النقل والطقس"
+          },
+          "notes": "placeholder: by car and it was sunny; default: by car and it was sunny"
+        },
+        {
+          "value": "الإقامة",
+          "meaning": {
+            "en": "الإقامة",
+            "ar": "الإقامة"
+          },
+          "notes": "placeholder: a nice hotel; default: a nice hotel"
+        }
+      ],
+      "content": "I Think and Write — عطلتي الماضية (My Last Holiday)\nLast holiday, I went to ...\nWord-count guidance: 25–30 words.",
+      "tags": [
+        "writing"
+      ]
+    }
+  ],
+  "learningStages": [
+    {
+      "stageId": "get-ready",
+      "title": {
+        "en": "Get Ready",
+        "ar": "استعد"
+      },
+      "stageOrder": 1,
+      "activities": [
+        {
+          "activityId": "s3-vocabulary-cards",
+          "title": {
+            "en": "Vocabulary cards",
+            "ar": "بطاقات المفردات"
+          },
+          "objective": {
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
+          },
+          "instructions": {
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-vocabulary"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "vocabulary-practice",
+          "interaction": {
+            "responseType": "short-text",
+            "prompt": {
+              "en": "Review the words and meanings in the vocabulary resource.",
+              "ar": "Review the words and meanings in the vocabulary resource."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "vocabulary"
+          ],
+          "content": {
+            "text": "Suitcase — حقيبة سفر (Travel)\nPassport — جواز سفر (Travel)\nSun → Sunny — شمس ← مشمس (Weather)\nWind → Windy — رياح ← عاصف (Weather)\nBridges — جسور (Landmark)\nAmazing — مذهل (Adj.)"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "listen-interact",
+      "title": {
+        "en": "Listen & Interact",
+        "ar": "استمع وتفاعل"
+      },
+      "stageOrder": 2,
+      "activities": [
+        {
+          "activityId": "s3-speaking-check",
+          "title": {
+            "en": "Speaking sentence",
+            "ar": "جملة التحدث"
+          },
+          "objective": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "instructions": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "skills": "speaking",
+          "resourceIds": [
+            "res-s3-vocabulary"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "oral-interaction",
+          "interaction": {
+            "responseType": "audio-recording",
+            "prompt": {
+              "en": "How was the weather? It was sunny and amazing.",
+              "ar": "How was the weather? It was sunny and amazing."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "speaking"
+          ],
+          "content": {
+            "text": "How was the weather? It was sunny and amazing."
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "listen-consider",
+      "title": {
+        "en": "Listen & Consider",
+        "ar": "استمع وتأمل"
+      },
+      "stageOrder": 3,
+      "activities": [
+        {
+          "activityId": "s3-pronunciation-1",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر الكلمة المختلفة في نطق (-ed):",
+            "ar": "اختر الكلمة المختلفة في نطق (-ed):"
+          },
+          "instructions": {
+            "en": "اختر الكلمة المختلفة في نطق (-ed):",
+            "ar": "اختر الكلمة المختلفة في نطق (-ed):"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s3-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر الكلمة المختلفة في نطق (-ed):",
+              "ar": "اختر الكلمة المختلفة في نطق (-ed):"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "visited"
+              },
+              {
+                "optionId": "1",
+                "text": "wanted"
+              },
+              {
+                "optionId": "2",
+                "text": "played"
+              },
+              {
+                "optionId": "3",
+                "text": "started"
+              }
+            ],
+            "expectedAnswer": "2"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        },
+        {
+          "activityId": "s3-pronunciation-2",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر صفة الطقس:",
+            "ar": "اختر صفة الطقس:"
+          },
+          "instructions": {
+            "en": "اختر صفة الطقس:",
+            "ar": "اختر صفة الطقس:"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s3-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر صفة الطقس:",
+              "ar": "اختر صفة الطقس:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "wind"
+              },
+              {
+                "optionId": "1",
+                "text": "sunny"
+              },
+              {
+                "optionId": "2",
+                "text": "fog"
+              },
+              {
+                "optionId": "3",
+                "text": "rain"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "read-interpret",
+      "title": {
+        "en": "Read & Interpret",
+        "ar": "اقرأ وافهم"
+      },
+      "stageOrder": 4,
+      "activities": [
+        {
+          "activityId": "s3-reading-question-1",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "1. Amine went to Constantine last winter. (True / False)",
+            "ar": "1. Amine went to Constantine last winter. (True / False)"
+          },
+          "instructions": {
+            "en": "1. Amine went to Constantine last winter. (True / False)",
+            "ar": "1. Amine went to Constantine last winter. (True / False)"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "1. Amine went to Constantine last winter. (True / False)",
+              "ar": "1. Amine went to Constantine last winter. (True / False)"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "True"
+              },
+              {
+                "optionId": "1",
+                "text": "False"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s3-reading-question-2",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "2. How was the weather?",
+            "ar": "2. How was the weather?"
+          },
+          "instructions": {
+            "en": "2. How was the weather?",
+            "ar": "2. How was the weather?"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "2. How was the weather?",
+              "ar": "2. How was the weather?"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "Rainy"
+              },
+              {
+                "optionId": "1",
+                "text": "Sunny and warm"
+              },
+              {
+                "optionId": "2",
+                "text": "Foggy"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s3-reading-question-3",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "3. Negative form of \"visited\":",
+            "ar": "3. Negative form of \"visited\":"
+          },
+          "instructions": {
+            "en": "3. Negative form of \"visited\":",
+            "ar": "3. Negative form of \"visited\":"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "3. Negative form of \"visited\":",
+              "ar": "3. Negative form of \"visited\":"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "didn't visited"
+              },
+              {
+                "optionId": "1",
+                "text": "didn't visit"
+              },
+              {
+                "optionId": "2",
+                "text": "don't visit"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s3-reading-question-4",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "4. \"delicious\" is a synonym of:",
+            "ar": "4. \"delicious\" is a synonym of:"
+          },
+          "instructions": {
+            "en": "4. \"delicious\" is a synonym of:",
+            "ar": "4. \"delicious\" is a synonym of:"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "4. \"delicious\" is a synonym of:",
+              "ar": "4. \"delicious\" is a synonym of:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "tasty"
+              },
+              {
+                "optionId": "1",
+                "text": "bad"
+              },
+              {
+                "optionId": "2",
+                "text": "cold"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "read-consider",
+      "title": {
+        "en": "Read & Consider",
+        "ar": "اقرأ وتأمل"
+      },
+      "stageOrder": 5,
+      "activities": [
+        {
+          "activityId": "s3-grammar-question-1",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "Yesterday, we ______ to Algiers by train.",
+            "ar": "Yesterday, we ______ to Algiers by train."
+          },
+          "instructions": {
+            "en": "Yesterday, we ______ to Algiers by train.",
+            "ar": "Yesterday, we ______ to Algiers by train."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "Yesterday, we ______ to Algiers by train.",
+              "ar": "Yesterday, we ______ to Algiers by train."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "go"
+              },
+              {
+                "optionId": "1",
+                "text": "went"
+              },
+              {
+                "optionId": "2",
+                "text": "going"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s3-grammar-question-2",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "The weather ______ very sunny last weekend.",
+            "ar": "The weather ______ very sunny last weekend."
+          },
+          "instructions": {
+            "en": "The weather ______ very sunny last weekend.",
+            "ar": "The weather ______ very sunny last weekend."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "The weather ______ very sunny last weekend.",
+              "ar": "The weather ______ very sunny last weekend."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "were"
+              },
+              {
+                "optionId": "1",
+                "text": "is"
+              },
+              {
+                "optionId": "2",
+                "text": "was"
+              }
+            ],
+            "expectedAnswer": "2"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s3-grammar-question-3",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "She ______ visit the museum yesterday.",
+            "ar": "She ______ visit the museum yesterday."
+          },
+          "instructions": {
+            "en": "She ______ visit the museum yesterday.",
+            "ar": "She ______ visit the museum yesterday."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s3-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "She ______ visit the museum yesterday.",
+              "ar": "She ______ visit the museum yesterday."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "didn't"
+              },
+              {
+                "optionId": "1",
+                "text": "don't"
+              },
+              {
+                "optionId": "2",
+                "text": "wasn't"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "write-together",
+      "title": {
+        "en": "Write Together",
+        "ar": "اكتب معنا"
+      },
+      "stageOrder": 6,
+      "activities": [
+        {
+          "activityId": "s3-guided-writing",
+          "title": {
+            "en": "Guided writing",
+            "ar": "كتابة موجهة"
+          },
+          "objective": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "instructions": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s3-writing-guides"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "guided-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "I Think and Write — عطلتي الماضية (My Last Holiday)",
+              "ar": "I Think and Write — عطلتي الماضية (My Last Holiday)"
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "guided"
+          ],
+          "content": {
+            "text": "I Think and Write — عطلتي الماضية (My Last Holiday)\nLast holiday, I went to ...\nLast holiday, I went to ${g1} with my family ${g2}. We stayed in ${g3}, visited amazing places, and took lovely photos. It was fantastic!"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "write-alone",
+      "title": {
+        "en": "Write Alone",
+        "ar": "اكتب بمفردك"
+      },
+      "stageOrder": 7,
+      "activities": [
+        {
+          "activityId": "s3-independent-writing",
+          "title": {
+            "en": "Independent writing",
+            "ar": "كتابة مستقلة"
+          },
+          "objective": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "instructions": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s3-writing-guides"
+          ],
+          "supportLevel": "independent-production",
+          "activityType": "independent-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "Last holiday, I went to ...",
+              "ar": "Last holiday, I went to ..."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "independent"
+          ],
+          "content": {
+            "text": "I Think and Write — عطلتي الماضية (My Last Holiday)\nLast holiday, I went to ...\nOriginal checklist: 25–30 words; capital letter at the beginning; final punctuation (. ? !); use of الماضي البسيط."
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "check-progress",
+      "title": {
+        "en": "Check Progress",
+        "ar": "تحقق من تقدمك"
+      },
+      "stageOrder": 8,
+      "activities": [
+        {
+          "activityId": "s3-self-assessment-1",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع استخدام مفردات الطقس والمعالم.",
+            "ar": "أستطيع استخدام مفردات الطقس والمعالم."
+          },
+          "instructions": {
+            "en": "أستطيع استخدام مفردات الطقس والمعالم.",
+            "ar": "أستطيع استخدام مفردات الطقس والمعالم."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع استخدام مفردات الطقس والمعالم.",
+              "ar": "أستطيع استخدام مفردات الطقس والمعالم."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s3-self-assessment-2",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع تصريف الأفعال في الماضي البسيط.",
+            "ar": "أستطيع تصريف الأفعال في الماضي البسيط."
+          },
+          "instructions": {
+            "en": "أستطيع تصريف الأفعال في الماضي البسيط.",
+            "ar": "أستطيع تصريف الأفعال في الماضي البسيط."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع تصريف الأفعال في الماضي البسيط.",
+              "ar": "أستطيع تصريف الأفعال في الماضي البسيط."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s3-self-assessment-3",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع كتابة فقرة عن عطلتي الماضية.",
+            "ar": "أستطيع كتابة فقرة عن عطلتي الماضية."
+          },
+          "instructions": {
+            "en": "أستطيع كتابة فقرة عن عطلتي الماضية.",
+            "ar": "أستطيع كتابة فقرة عن عطلتي الماضية."
+          },
+          "skills": "writing",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع كتابة فقرة عن عطلتي الماضية.",
+              "ar": "أستطيع كتابة فقرة عن عطلتي الماضية."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "remediation",
+      "title": {
+        "en": "Remediation",
+        "ar": "المعالجة"
+      },
+      "stageOrder": 9,
+      "activities": []
+    }
+  ]
+}

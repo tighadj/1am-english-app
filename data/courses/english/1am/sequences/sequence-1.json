@@ -12,35 +12,216 @@
   },
   "learningOutcomes": [
     {
-      "outcomeId": "s1-outcome-daily-routines",
+      "outcomeId": "s1-outcome-reading",
       "description": {
-        "en": "Identify and understand simple descriptions of daily routines.",
-        "ar": "التعرف على أوصاف بسيطة للروتين اليومي وفهمها."
+        "en": "Understand short descriptions of daily routines and identify key details.",
+        "ar": "فهم أوصاف قصيرة للروتين اليومي وتحديد تفاصيلها."
       },
       "skills": [
         "reading"
       ],
       "successIndicators": [
-        "Identifies the routine described in a short sentence."
+        "Answers the questions attached to the sequence reading passage."
+      ]
+    },
+    {
+      "outcomeId": "s1-outcome-speaking",
+      "description": {
+        "en": "Say the model sentence provided for the sequence.",
+        "ar": "نطق الجملة النموذجية المقدمة للمحور."
+      },
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "outcomeId": "s1-outcome-writing",
+      "description": {
+        "en": "Write a short paragraph about habits & preferences.",
+        "ar": "كتابة فقرة قصيرة حول العادات والتفضيلات."
+      },
+      "skills": [
+        "writing"
       ]
     }
   ],
   "resources": [
     {
-      "resourceId": "res-s1-present-simple",
-      "type": "grammar",
+      "resourceId": "res-s1-vocabulary",
+      "type": "vocabulary",
       "title": {
-        "en": "Present Simple",
-        "ar": "المضارع البسيط"
+        "en": "Vocabulary",
+        "ar": "المفردات"
       },
       "description": {
-        "en": "The present simple is used for habits and routines.",
-        "ar": "يُستعمل المضارع البسيط للتعبير عن العادات والروتين."
+        "en": "Vocabulary cards and their meanings as presented in the original app.",
+        "ar": "بطاقات المفردات ومعانيها كما وردت في التطبيق الأصلي."
       },
-      "content": "Affirmative: I get up at seven. Negative: I do not get up at six. Question: Do you get up early?",
+      "items": [
+        {
+          "value": "⏰ Get up",
+          "meaning": {
+            "en": "يستيقظ",
+            "ar": "يستيقظ"
+          },
+          "notes": "Daily Routine"
+        },
+        {
+          "value": "🪥 Brush my teeth",
+          "meaning": {
+            "en": "أغسل أسناني",
+            "ar": "أغسل أسناني"
+          },
+          "notes": "Daily Routine"
+        },
+        {
+          "value": "🍳 Have breakfast",
+          "meaning": {
+            "en": "أتناول الفطور",
+            "ar": "أتناول الفطور"
+          },
+          "notes": "Daily Routine"
+        },
+        {
+          "value": "📚 Do homework",
+          "meaning": {
+            "en": "أنجز واجباتي",
+            "ar": "أنجز واجباتي"
+          },
+          "notes": "Daily Routine"
+        },
+        {
+          "value": "⚽ Play football",
+          "meaning": {
+            "en": "ألعب كرة القدم",
+            "ar": "ألعب كرة القدم"
+          },
+          "notes": "Hobbies"
+        },
+        {
+          "value": "🐱 Cat / Rabbit",
+          "meaning": {
+            "en": "قط / أرنب",
+            "ar": "قط / أرنب"
+          },
+          "notes": "Pets"
+        }
+      ],
       "tags": [
-        "grammar",
-        "daily-routines"
+        "vocabulary"
+      ]
+    },
+    {
+      "resourceId": "res-s1-grammar",
+      "type": "grammar",
+      "title": {
+        "en": "Grammar reference",
+        "ar": "مرجع القواعد"
+      },
+      "description": {
+        "en": "Grammar forms and examples from the original app.",
+        "ar": "صيغ القواعد والأمثلة الواردة في التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "Simple Present: I/You/We/They + verb | He/She/It + verb + s/es/ies",
+          "example": "I play. He plays. She studies."
+        },
+        {
+          "value": "Negative: don't / doesn't + verb",
+          "example": "I don't watch TV late."
+        },
+        {
+          "value": "Questions: Do / Does + subject + verb?",
+          "example": "Do you get up early?"
+        }
+      ],
+      "tags": [
+        "grammar"
+      ]
+    },
+    {
+      "resourceId": "res-s1-pronunciation",
+      "type": "pronunciation",
+      "title": {
+        "en": "Pronunciation practice",
+        "ar": "التدرب على النطق"
+      },
+      "description": {
+        "en": "Sound and word selection prompts from the original app.",
+        "ar": "تعليمات اختيار الكلمات والأصوات من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):",
+          "notes": "day | play | game | classroom; correct option: classroom"
+        },
+        {
+          "value": "اختر الكلمة التي تنتهي بالصوت /ɪz/:",
+          "notes": "plays | writes | finishes | loves; correct option: finishes"
+        }
+      ],
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "resourceId": "res-s1-reading-text",
+      "type": "text",
+      "title": {
+        "en": "Reading text",
+        "ar": "نص القراءة"
+      },
+      "description": {
+        "en": "The reading passage used in Exam Mode.",
+        "ar": "نص القراءة المستخدم في وضع الاختبار."
+      },
+      "content": "Amal lives in Setif. Every morning, she gets up at 6:30 a.m. and has breakfast at 7:00. She goes to school at 7:30 and loves reading books.",
+      "tags": [
+        "reading",
+        "exam"
+      ]
+    },
+    {
+      "resourceId": "res-s1-writing-guides",
+      "type": "language_function",
+      "title": {
+        "en": "Writing prompt and guides",
+        "ar": "موضوع الكتابة وإرشاداته"
+      },
+      "description": {
+        "en": "Writing title, placeholder and guide labels/defaults from the original app.",
+        "ar": "عنوان الكتابة والنص الإرشادي وتسميات خانات المساعدة من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "الاسم والمدينة",
+          "meaning": {
+            "en": "الاسم والمدينة",
+            "ar": "الاسم والمدينة"
+          },
+          "notes": "placeholder: Amine from Setif; default: Amine from Setif"
+        },
+        {
+          "value": "وقت الاستيقاظ",
+          "meaning": {
+            "en": "وقت الاستيقاظ",
+            "ar": "وقت الاستيقاظ"
+          },
+          "notes": "placeholder: 6:30 a.m.; default: 6:30 a.m."
+        },
+        {
+          "value": "نشاط بعد المدرسة",
+          "meaning": {
+            "en": "نشاط بعد المدرسة",
+            "ar": "نشاط بعد المدرسة"
+          },
+          "notes": "placeholder: read books; default: read books"
+        }
+      ],
+      "content": "I Think and Write — روتيني اليومي وهواياتي\nMy name is ... Every day, I get up at ...\nWord-count guidance: 25–30 words.",
+      "tags": [
+        "writing"
       ]
     }
   ],
@@ -54,85 +235,42 @@
       "stageOrder": 1,
       "activities": [
         {
-          "activityId": "s1-habits-frequency-01",
+          "activityId": "s1-vocabulary-cards",
           "title": {
-            "en": "Recognising a daily habit",
-            "ar": "التعرف على عادة يومية"
+            "en": "Vocabulary cards",
+            "ar": "بطاقات المفردات"
           },
           "objective": {
-            "en": "Identify a sentence describing a daily routine.",
-            "ar": "تحديد جملة تصف روتيناً يومياً."
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
           },
           "instructions": {
-            "en": "Choose the sentence that describes a daily habit.",
-            "ar": "اختر الجملة التي تصف عادة يومية."
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
           },
-          "skills": [
-            "reading"
-          ],
+          "skills": "reading",
           "resourceIds": [
-            "res-s1-present-simple"
+            "res-s1-vocabulary"
           ],
           "supportLevel": "recognition",
-          "activityType": "recognition",
+          "activityType": "vocabulary-practice",
           "interaction": {
-            "responseType": "single-choice",
+            "responseType": "short-text",
             "prompt": {
-              "en": "Which sentence describes a daily habit?",
-              "ar": "أي جملة تصف عادة يومية؟"
-            },
-            "options": [
-              {
-                "optionId": "a",
-                "text": "I get up at seven every day."
-              },
-              {
-                "optionId": "b",
-                "text": "I visited my uncle yesterday."
-              },
-              {
-                "optionId": "c",
-                "text": "I am playing now."
-              }
-            ],
-            "expectedAnswer": "a",
-            "caseSensitive": false
+              "en": "Review the words and meanings in the vocabulary resource.",
+              "ar": "Review the words and meanings in the vocabulary resource."
+            }
           },
-          "feedback": {
-            "correct": {
-              "en": "Correct. This sentence describes a daily routine.",
-              "ar": "صحيح. هذه الجملة تصف روتيناً يومياً."
-            },
-            "incorrect": {
-              "en": "Look for the sentence that describes something done regularly.",
-              "ar": "ابحث عن الجملة التي تصف شيئاً يحدث بانتظام."
-            },
-            "hints": [
-              {
-                "level": 1,
-                "message": {
-                  "en": "Look for the words every day.",
-                  "ar": "ابحث عن عبارة كل يوم."
-                }
-              }
-            ],
-            "retryAllowed": true,
-            "maxAttempts": 3
-          },
+          "feedback": {},
           "masteryCriteria": {
-            "criterionType": "correct-answer"
+            "criterionType": "completion"
           },
-          "xpPolicy": {
-            "completionPoints": 5,
-            "firstTryBonus": 2,
-            "awardOnCompletion": true
-          },
-          "estimatedMinutes": 2,
           "tags": [
-            "habits",
-            "present-simple",
-            "recognition"
-          ]
+            "vocabulary"
+          ],
+          "content": {
+            "text": "Get up — يستيقظ (Daily Routine)\nBrush my teeth — أغسل أسناني (Daily Routine)\nHave breakfast — أتناول الفطور (Daily Routine)\nDo homework — أنجز واجباتي (Daily Routine)\nPlay football — ألعب كرة القدم (Hobbies)\nCat / Rabbit — قط / أرنب (Pets)"
+          }
         }
       ]
     },
@@ -143,7 +281,46 @@
         "ar": "استمع وتفاعل"
       },
       "stageOrder": 2,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-speaking-check",
+          "title": {
+            "en": "Speaking sentence",
+            "ar": "جملة التحدث"
+          },
+          "objective": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "instructions": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "skills": "speaking",
+          "resourceIds": [
+            "res-s1-vocabulary"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "oral-interaction",
+          "interaction": {
+            "responseType": "audio-recording",
+            "prompt": {
+              "en": "I get up at six thirty and I brush my teeth every morning.",
+              "ar": "I get up at six thirty and I brush my teeth every morning."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "speaking"
+          ],
+          "content": {
+            "text": "I get up at six thirty and I brush my teeth every morning."
+          }
+        }
+      ]
     },
     {
       "stageId": "listen-consider",
@@ -152,7 +329,134 @@
         "ar": "استمع وتأمل"
       },
       "stageOrder": 3,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-pronunciation-1",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):",
+            "ar": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):"
+          },
+          "instructions": {
+            "en": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):",
+            "ar": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s1-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):",
+              "ar": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "day"
+              },
+              {
+                "optionId": "1",
+                "text": "play"
+              },
+              {
+                "optionId": "2",
+                "text": "game"
+              },
+              {
+                "optionId": "3",
+                "text": "classroom"
+              }
+            ],
+            "expectedAnswer": "3"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        },
+        {
+          "activityId": "s1-pronunciation-2",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر الكلمة التي تنتهي بالصوت /ɪz/:",
+            "ar": "اختر الكلمة التي تنتهي بالصوت /ɪz/:"
+          },
+          "instructions": {
+            "en": "اختر الكلمة التي تنتهي بالصوت /ɪz/:",
+            "ar": "اختر الكلمة التي تنتهي بالصوت /ɪz/:"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s1-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر الكلمة التي تنتهي بالصوت /ɪz/:",
+              "ar": "اختر الكلمة التي تنتهي بالصوت /ɪz/:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "plays"
+              },
+              {
+                "optionId": "1",
+                "text": "writes"
+              },
+              {
+                "optionId": "2",
+                "text": "finishes"
+              },
+              {
+                "optionId": "3",
+                "text": "loves"
+              }
+            ],
+            "expectedAnswer": "2"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        }
+      ]
     },
     {
       "stageId": "read-interpret",
@@ -161,7 +465,244 @@
         "ar": "اقرأ وافهم"
       },
       "stageOrder": 4,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-reading-question-1",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "1. Amal lives in Algiers. (True / False)",
+            "ar": "1. Amal lives in Algiers. (True / False)"
+          },
+          "instructions": {
+            "en": "1. Amal lives in Algiers. (True / False)",
+            "ar": "1. Amal lives in Algiers. (True / False)"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "1. Amal lives in Algiers. (True / False)",
+              "ar": "1. Amal lives in Algiers. (True / False)"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "True"
+              },
+              {
+                "optionId": "1",
+                "text": "False"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s1-reading-question-2",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "2. At what time does she get up?",
+            "ar": "2. At what time does she get up?"
+          },
+          "instructions": {
+            "en": "2. At what time does she get up?",
+            "ar": "2. At what time does she get up?"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "2. At what time does she get up?",
+              "ar": "2. At what time does she get up?"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "6:30 a.m."
+              },
+              {
+                "optionId": "1",
+                "text": "7:00 a.m."
+              },
+              {
+                "optionId": "2",
+                "text": "7:30 a.m."
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s1-reading-question-3",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "3. \"She ______ her teeth.\"",
+            "ar": "3. \"She ______ her teeth.\""
+          },
+          "instructions": {
+            "en": "3. \"She ______ her teeth.\"",
+            "ar": "3. \"She ______ her teeth.\""
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "3. \"She ______ her teeth.\"",
+              "ar": "3. \"She ______ her teeth.\""
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "brush"
+              },
+              {
+                "optionId": "1",
+                "text": "brushes"
+              },
+              {
+                "optionId": "2",
+                "text": "brushing"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s1-reading-question-4",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "4. \"love\" is a synonym of:",
+            "ar": "4. \"love\" is a synonym of:"
+          },
+          "instructions": {
+            "en": "4. \"love\" is a synonym of:",
+            "ar": "4. \"love\" is a synonym of:"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "4. \"love\" is a synonym of:",
+              "ar": "4. \"love\" is a synonym of:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "hate"
+              },
+              {
+                "optionId": "1",
+                "text": "like very much"
+              },
+              {
+                "optionId": "2",
+                "text": "sleep"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        }
+      ]
     },
     {
       "stageId": "read-consider",
@@ -170,7 +711,185 @@
         "ar": "اقرأ وتأمل"
       },
       "stageOrder": 5,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-grammar-question-1",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "Amal ______ up at 6:30 a.m. every day.",
+            "ar": "Amal ______ up at 6:30 a.m. every day."
+          },
+          "instructions": {
+            "en": "Amal ______ up at 6:30 a.m. every day.",
+            "ar": "Amal ______ up at 6:30 a.m. every day."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "Amal ______ up at 6:30 a.m. every day.",
+              "ar": "Amal ______ up at 6:30 a.m. every day."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "get"
+              },
+              {
+                "optionId": "1",
+                "text": "gets"
+              },
+              {
+                "optionId": "2",
+                "text": "getting"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s1-grammar-question-2",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "I ______ like playing video games late.",
+            "ar": "I ______ like playing video games late."
+          },
+          "instructions": {
+            "en": "I ______ like playing video games late.",
+            "ar": "I ______ like playing video games late."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "I ______ like playing video games late.",
+              "ar": "I ______ like playing video games late."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "don't"
+              },
+              {
+                "optionId": "1",
+                "text": "doesn't"
+              },
+              {
+                "optionId": "2",
+                "text": "isn't"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s1-grammar-question-3",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "______ he go to school on foot?",
+            "ar": "______ he go to school on foot?"
+          },
+          "instructions": {
+            "en": "______ he go to school on foot?",
+            "ar": "______ he go to school on foot?"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s1-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "______ he go to school on foot?",
+              "ar": "______ he go to school on foot?"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "Do"
+              },
+              {
+                "optionId": "1",
+                "text": "Does"
+              },
+              {
+                "optionId": "2",
+                "text": "Is"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        }
+      ]
     },
     {
       "stageId": "write-together",
@@ -179,7 +898,47 @@
         "ar": "اكتب معنا"
       },
       "stageOrder": 6,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-guided-writing",
+          "title": {
+            "en": "Guided writing",
+            "ar": "كتابة موجهة"
+          },
+          "objective": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "instructions": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s1-writing-guides"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "guided-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "I Think and Write — روتيني اليومي وهواياتي",
+              "ar": "I Think and Write — روتيني اليومي وهواياتي"
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "guided"
+          ],
+          "content": {
+            "text": "I Think and Write — روتيني اليومي وهواياتي\nMy name is ... Every day, I get up at ...\nHello! I am ${g1}. Every day, I get up at ${g2}, have breakfast, and go to school. In the afternoon, I ${g3}. I love my daily routine!"
+          }
+        }
+      ]
     },
     {
       "stageId": "write-alone",
@@ -188,7 +947,47 @@
         "ar": "اكتب بمفردك"
       },
       "stageOrder": 7,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-independent-writing",
+          "title": {
+            "en": "Independent writing",
+            "ar": "كتابة مستقلة"
+          },
+          "objective": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "instructions": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s1-writing-guides"
+          ],
+          "supportLevel": "independent-production",
+          "activityType": "independent-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "My name is ... Every day, I get up at ...",
+              "ar": "My name is ... Every day, I get up at ..."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "independent"
+          ],
+          "content": {
+            "text": "I Think and Write — روتيني اليومي وهواياتي\nMy name is ... Every day, I get up at ...\nOriginal checklist: 25–30 words; capital letter at the beginning; final punctuation (. ? !); use of المضارع البسيط."
+          }
+        }
+      ]
     },
     {
       "stageId": "check-progress",
@@ -197,7 +996,137 @@
         "ar": "تحقق من تقدمك"
       },
       "stageOrder": 8,
-      "activities": []
+      "activities": [
+        {
+          "activityId": "s1-self-assessment-1",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع تسمية أنشطة الروتين اليومي.",
+            "ar": "أستطيع تسمية أنشطة الروتين اليومي."
+          },
+          "instructions": {
+            "en": "أستطيع تسمية أنشطة الروتين اليومي.",
+            "ar": "أستطيع تسمية أنشطة الروتين اليومي."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع تسمية أنشطة الروتين اليومي.",
+              "ar": "أستطيع تسمية أنشطة الروتين اليومي."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s1-self-assessment-2",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع تصريف الأفعال في المضارع البسيط.",
+            "ar": "أستطيع تصريف الأفعال في المضارع البسيط."
+          },
+          "instructions": {
+            "en": "أستطيع تصريف الأفعال في المضارع البسيط.",
+            "ar": "أستطيع تصريف الأفعال في المضارع البسيط."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع تصريف الأفعال في المضارع البسيط.",
+              "ar": "أستطيع تصريف الأفعال في المضارع البسيط."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s1-self-assessment-3",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع كتابة فقرة عن روتيني اليومي.",
+            "ar": "أستطيع كتابة فقرة عن روتيني اليومي."
+          },
+          "instructions": {
+            "en": "أستطيع كتابة فقرة عن روتيني اليومي.",
+            "ar": "أستطيع كتابة فقرة عن روتيني اليومي."
+          },
+          "skills": "writing",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع كتابة فقرة عن روتيني اليومي.",
+              "ar": "أستطيع كتابة فقرة عن روتيني اليومي."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        }
+      ]
     },
     {
       "stageId": "remediation",

@@ -1,0 +1,1141 @@
+{
+  "sequenceId": "sequence-2",
+  "title": {
+    "en": "School Life",
+    "ar": "الحياة المدرسية"
+  },
+  "sequenceOrder": 2,
+  "targetTextType": "descriptive",
+  "description": {
+    "en": "Describe school facilities and activities taking place at school.",
+    "ar": "وصف مرافق المدرسة والأنشطة التي تجري فيها."
+  },
+  "learningOutcomes": [
+    {
+      "outcomeId": "s2-outcome-reading",
+      "description": {
+        "en": "Understand a short description of school activities and locate stated details.",
+        "ar": "فهم وصف قصير للأنشطة المدرسية واستخراج المعلومات الواردة فيه."
+      },
+      "skills": [
+        "reading"
+      ],
+      "successIndicators": [
+        "Answers the questions attached to the sequence reading passage."
+      ]
+    },
+    {
+      "outcomeId": "s2-outcome-speaking",
+      "description": {
+        "en": "Say the model sentence provided for the sequence.",
+        "ar": "نطق الجملة النموذجية المقدمة للمحور."
+      },
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "outcomeId": "s2-outcome-writing",
+      "description": {
+        "en": "Write a short paragraph about school life.",
+        "ar": "كتابة فقرة قصيرة حول الحياة المدرسية."
+      },
+      "skills": [
+        "writing"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resourceId": "res-s2-vocabulary",
+      "type": "vocabulary",
+      "title": {
+        "en": "Vocabulary",
+        "ar": "المفردات"
+      },
+      "description": {
+        "en": "Vocabulary cards and their meanings as presented in the original app.",
+        "ar": "بطاقات المفردات ومعانيها كما وردت في التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "🏫 Classroom",
+          "meaning": {
+            "en": "القسم",
+            "ar": "القسم"
+          },
+          "notes": "Facility"
+        },
+        {
+          "value": "📖 Library",
+          "meaning": {
+            "en": "المكتبة",
+            "ar": "المكتبة"
+          },
+          "notes": "Facility"
+        },
+        {
+          "value": "🍽️ Canteen",
+          "meaning": {
+            "en": "المطعم",
+            "ar": "المطعم"
+          },
+          "notes": "Facility"
+        },
+        {
+          "value": "💻 Computer room",
+          "meaning": {
+            "en": "قاعة الإعلام الآلي",
+            "ar": "قاعة الإعلام الآلي"
+          },
+          "notes": "Facility"
+        },
+        {
+          "value": "📐 Math class",
+          "meaning": {
+            "en": "حصة الرياضيات",
+            "ar": "حصة الرياضيات"
+          },
+          "notes": "Subject"
+        },
+        {
+          "value": "🔬 Science lab",
+          "meaning": {
+            "en": "مخبر العلوم",
+            "ar": "مخبر العلوم"
+          },
+          "notes": "Subject"
+        }
+      ],
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "resourceId": "res-s2-grammar",
+      "type": "grammar",
+      "title": {
+        "en": "Grammar reference",
+        "ar": "مرجع القواعد"
+      },
+      "description": {
+        "en": "Grammar forms and examples from the original app.",
+        "ar": "صيغ القواعد والأمثلة الواردة في التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "Affirmative: am / is / are + verb + -ing + now/today",
+          "example": "I am reading a book now."
+        },
+        {
+          "value": "Negative: am not / isn't / aren't + verb + -ing",
+          "example": "They aren't shouting in class."
+        },
+        {
+          "value": "Questions: What + are/is + subject + doing?",
+          "example": "What are you doing now?"
+        }
+      ],
+      "tags": [
+        "grammar"
+      ]
+    },
+    {
+      "resourceId": "res-s2-pronunciation",
+      "type": "pronunciation",
+      "title": {
+        "en": "Pronunciation practice",
+        "ar": "التدرب على النطق"
+      },
+      "description": {
+        "en": "Sound and word selection prompts from the original app.",
+        "ar": "تعليمات اختيار الكلمات والأصوات من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "اختر الكلمة التي تحتوي على الصوت /ŋ/:",
+          "notes": "using | book | pen | class; correct option: using"
+        },
+        {
+          "value": "اختر الكلمة التي تحتوي على الصوت /dʒ/:",
+          "notes": "green | geography | gum | yes; correct option: geography"
+        }
+      ],
+      "tags": [
+        "pronunciation"
+      ]
+    },
+    {
+      "resourceId": "res-s2-reading-text",
+      "type": "text",
+      "title": {
+        "en": "Reading text",
+        "ar": "نص القراءة"
+      },
+      "description": {
+        "en": "The reading passage used in Exam Mode.",
+        "ar": "نص القراءة المستخدم في وضع الاختبار."
+      },
+      "content": "Today, Younes is in the library with his classmates. He is reading a science book now. His friends are writing notes.",
+      "tags": [
+        "reading",
+        "exam"
+      ]
+    },
+    {
+      "resourceId": "res-s2-writing-guides",
+      "type": "language_function",
+      "title": {
+        "en": "Writing prompt and guides",
+        "ar": "موضوع الكتابة وإرشاداته"
+      },
+      "description": {
+        "en": "Writing title, placeholder and guide labels/defaults from the original app.",
+        "ar": "عنوان الكتابة والنص الإرشادي وتسميات خانات المساعدة من التطبيق الأصلي."
+      },
+      "items": [
+        {
+          "value": "أين أنت الآن؟",
+          "meaning": {
+            "en": "أين أنت الآن؟",
+            "ar": "أين أنت الآن؟"
+          },
+          "notes": "placeholder: classroom; default: classroom"
+        },
+        {
+          "value": "ماذا تفعل؟",
+          "meaning": {
+            "en": "ماذا تفعل؟",
+            "ar": "ماذا تفعل؟"
+          },
+          "notes": "placeholder: learning English; default: learning English"
+        },
+        {
+          "value": "ماذا يفعل زملاؤك؟",
+          "meaning": {
+            "en": "ماذا يفعل زملاؤك؟",
+            "ar": "ماذا يفعل زملاؤك؟"
+          },
+          "notes": "placeholder: reading books; default: reading books"
+        }
+      ],
+      "content": "I Think and Write — ماذا أفعل الآن في المدرسة؟\nI am in the classroom now. I am ...\nWord-count guidance: 25–30 words.",
+      "tags": [
+        "writing"
+      ]
+    }
+  ],
+  "learningStages": [
+    {
+      "stageId": "get-ready",
+      "title": {
+        "en": "Get Ready",
+        "ar": "استعد"
+      },
+      "stageOrder": 1,
+      "activities": [
+        {
+          "activityId": "s2-vocabulary-cards",
+          "title": {
+            "en": "Vocabulary cards",
+            "ar": "بطاقات المفردات"
+          },
+          "objective": {
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
+          },
+          "instructions": {
+            "en": "Review the vocabulary cards and their meanings.",
+            "ar": "مراجعة بطاقات المفردات ومعانيها."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-vocabulary"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "vocabulary-practice",
+          "interaction": {
+            "responseType": "short-text",
+            "prompt": {
+              "en": "Review the words and meanings in the vocabulary resource.",
+              "ar": "Review the words and meanings in the vocabulary resource."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "vocabulary"
+          ],
+          "content": {
+            "text": "Classroom — القسم (Facility)\nLibrary — المكتبة (Facility)\nCanteen — المطعم (Facility)\nComputer room — قاعة الإعلام الآلي (Facility)\nMath class — حصة الرياضيات (Subject)\nScience lab — مخبر العلوم (Subject)"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "listen-interact",
+      "title": {
+        "en": "Listen & Interact",
+        "ar": "استمع وتفاعل"
+      },
+      "stageOrder": 2,
+      "activities": [
+        {
+          "activityId": "s2-speaking-check",
+          "title": {
+            "en": "Speaking sentence",
+            "ar": "جملة التحدث"
+          },
+          "objective": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "instructions": {
+            "en": "Listen to and say the sentence supplied for this sequence.",
+            "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
+          },
+          "skills": "speaking",
+          "resourceIds": [
+            "res-s2-vocabulary"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "oral-interaction",
+          "interaction": {
+            "responseType": "audio-recording",
+            "prompt": {
+              "en": "I am in the classroom now and I am learning English.",
+              "ar": "I am in the classroom now and I am learning English."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "speaking"
+          ],
+          "content": {
+            "text": "I am in the classroom now and I am learning English."
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "listen-consider",
+      "title": {
+        "en": "Listen & Consider",
+        "ar": "استمع وتأمل"
+      },
+      "stageOrder": 3,
+      "activities": [
+        {
+          "activityId": "s2-pronunciation-1",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر الكلمة التي تحتوي على الصوت /ŋ/:",
+            "ar": "اختر الكلمة التي تحتوي على الصوت /ŋ/:"
+          },
+          "instructions": {
+            "en": "اختر الكلمة التي تحتوي على الصوت /ŋ/:",
+            "ar": "اختر الكلمة التي تحتوي على الصوت /ŋ/:"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s2-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر الكلمة التي تحتوي على الصوت /ŋ/:",
+              "ar": "اختر الكلمة التي تحتوي على الصوت /ŋ/:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "using"
+              },
+              {
+                "optionId": "1",
+                "text": "book"
+              },
+              {
+                "optionId": "2",
+                "text": "pen"
+              },
+              {
+                "optionId": "3",
+                "text": "class"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        },
+        {
+          "activityId": "s2-pronunciation-2",
+          "title": {
+            "en": "Pronunciation selection",
+            "ar": "اختيار النطق"
+          },
+          "objective": {
+            "en": "اختر الكلمة التي تحتوي على الصوت /dʒ/:",
+            "ar": "اختر الكلمة التي تحتوي على الصوت /dʒ/:"
+          },
+          "instructions": {
+            "en": "اختر الكلمة التي تحتوي على الصوت /dʒ/:",
+            "ar": "اختر الكلمة التي تحتوي على الصوت /dʒ/:"
+          },
+          "skills": "listening",
+          "resourceIds": [
+            "res-s2-pronunciation"
+          ],
+          "supportLevel": "recognition",
+          "activityType": "pronunciation-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "اختر الكلمة التي تحتوي على الصوت /dʒ/:",
+              "ar": "اختر الكلمة التي تحتوي على الصوت /dʒ/:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "green"
+              },
+              {
+                "optionId": "1",
+                "text": "geography"
+              },
+              {
+                "optionId": "2",
+                "text": "gum"
+              },
+              {
+                "optionId": "3",
+                "text": "yes"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "pronunciation"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "read-interpret",
+      "title": {
+        "en": "Read & Interpret",
+        "ar": "اقرأ وافهم"
+      },
+      "stageOrder": 4,
+      "activities": [
+        {
+          "activityId": "s2-reading-question-1",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "1. Younes is in the canteen now. (True / False)",
+            "ar": "1. Younes is in the canteen now. (True / False)"
+          },
+          "instructions": {
+            "en": "1. Younes is in the canteen now. (True / False)",
+            "ar": "1. Younes is in the canteen now. (True / False)"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "1. Younes is in the canteen now. (True / False)",
+              "ar": "1. Younes is in the canteen now. (True / False)"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "True"
+              },
+              {
+                "optionId": "1",
+                "text": "False"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s2-reading-question-2",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "2. What is Younes doing?",
+            "ar": "2. What is Younes doing?"
+          },
+          "instructions": {
+            "en": "2. What is Younes doing?",
+            "ar": "2. What is Younes doing?"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "2. What is Younes doing?",
+              "ar": "2. What is Younes doing?"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "Playing football"
+              },
+              {
+                "optionId": "1",
+                "text": "Reading a science book"
+              },
+              {
+                "optionId": "2",
+                "text": "Sleeping"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s2-reading-question-3",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "3. \"They ______ writing notes now.\"",
+            "ar": "3. \"They ______ writing notes now.\""
+          },
+          "instructions": {
+            "en": "3. \"They ______ writing notes now.\"",
+            "ar": "3. \"They ______ writing notes now.\""
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "3. \"They ______ writing notes now.\"",
+              "ar": "3. \"They ______ writing notes now.\""
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "is"
+              },
+              {
+                "optionId": "1",
+                "text": "am"
+              },
+              {
+                "optionId": "2",
+                "text": "are"
+              }
+            ],
+            "expectedAnswer": "2"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        },
+        {
+          "activityId": "s2-reading-question-4",
+          "title": {
+            "en": "Reading comprehension",
+            "ar": "سؤال فهم المقروء"
+          },
+          "objective": {
+            "en": "4. Opposite of \"quiet\" is:",
+            "ar": "4. Opposite of \"quiet\" is:"
+          },
+          "instructions": {
+            "en": "4. Opposite of \"quiet\" is:",
+            "ar": "4. Opposite of \"quiet\" is:"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-reading-text"
+          ],
+          "supportLevel": "guided-comprehension",
+          "activityType": "reading-comprehension",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "4. Opposite of \"quiet\" is:",
+              "ar": "4. Opposite of \"quiet\" is:"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "noisy"
+              },
+              {
+                "optionId": "1",
+                "text": "clean"
+              },
+              {
+                "optionId": "2",
+                "text": "nice"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "reading",
+            "exam"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "read-consider",
+      "title": {
+        "en": "Read & Consider",
+        "ar": "اقرأ وتأمل"
+      },
+      "stageOrder": 5,
+      "activities": [
+        {
+          "activityId": "s2-grammar-question-1",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "I ______ studying English now.",
+            "ar": "I ______ studying English now."
+          },
+          "instructions": {
+            "en": "I ______ studying English now.",
+            "ar": "I ______ studying English now."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "I ______ studying English now.",
+              "ar": "I ______ studying English now."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "am"
+              },
+              {
+                "optionId": "1",
+                "text": "is"
+              },
+              {
+                "optionId": "2",
+                "text": "are"
+              }
+            ],
+            "expectedAnswer": "0"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s2-grammar-question-2",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "Look! My classmates ______ reading in the library.",
+            "ar": "Look! My classmates ______ reading in the library."
+          },
+          "instructions": {
+            "en": "Look! My classmates ______ reading in the library.",
+            "ar": "Look! My classmates ______ reading in the library."
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "Look! My classmates ______ reading in the library.",
+              "ar": "Look! My classmates ______ reading in the library."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "am"
+              },
+              {
+                "optionId": "1",
+                "text": "is"
+              },
+              {
+                "optionId": "2",
+                "text": "are"
+              }
+            ],
+            "expectedAnswer": "2"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        },
+        {
+          "activityId": "s2-grammar-question-3",
+          "title": {
+            "en": "Grammar practice",
+            "ar": "تمرين قواعد"
+          },
+          "objective": {
+            "en": "What are you ______ today?",
+            "ar": "What are you ______ today?"
+          },
+          "instructions": {
+            "en": "What are you ______ today?",
+            "ar": "What are you ______ today?"
+          },
+          "skills": "reading",
+          "resourceIds": [
+            "res-s2-grammar"
+          ],
+          "supportLevel": "controlled-practice",
+          "activityType": "grammar-practice",
+          "interaction": {
+            "responseType": "single-choice",
+            "prompt": {
+              "en": "What are you ______ today?",
+              "ar": "What are you ______ today?"
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "do"
+              },
+              {
+                "optionId": "1",
+                "text": "doing"
+              },
+              {
+                "optionId": "2",
+                "text": "does"
+              }
+            ],
+            "expectedAnswer": "1"
+          },
+          "feedback": {
+            "correct": {
+              "en": "Correct answer! +10 XP",
+              "ar": "إجابة صحيحة! +10 XP"
+            },
+            "incorrect": {
+              "en": "Incorrect answer.",
+              "ar": "إجابة خاطئة."
+            }
+          },
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "grammar"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "write-together",
+      "title": {
+        "en": "Write Together",
+        "ar": "اكتب معنا"
+      },
+      "stageOrder": 6,
+      "activities": [
+        {
+          "activityId": "s2-guided-writing",
+          "title": {
+            "en": "Guided writing",
+            "ar": "كتابة موجهة"
+          },
+          "objective": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "instructions": {
+            "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
+            "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s2-writing-guides"
+          ],
+          "supportLevel": "guided-production",
+          "activityType": "guided-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "I Think and Write — ماذا أفعل الآن في المدرسة؟",
+              "ar": "I Think and Write — ماذا أفعل الآن في المدرسة؟"
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "guided"
+          ],
+          "content": {
+            "text": "I Think and Write — ماذا أفعل الآن في المدرسة؟\nI am in the classroom now. I am ...\nHello! I am in the ${g1} now. I am ${g2} with my teacher. My classmates are ${g3}. We are very happy at school today!"
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "write-alone",
+      "title": {
+        "en": "Write Alone",
+        "ar": "اكتب بمفردك"
+      },
+      "stageOrder": 7,
+      "activities": [
+        {
+          "activityId": "s2-independent-writing",
+          "title": {
+            "en": "Independent writing",
+            "ar": "كتابة مستقلة"
+          },
+          "objective": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "instructions": {
+            "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
+            "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
+          },
+          "skills": "writing",
+          "resourceIds": [
+            "res-s2-writing-guides"
+          ],
+          "supportLevel": "independent-production",
+          "activityType": "independent-writing",
+          "interaction": {
+            "responseType": "long-text",
+            "prompt": {
+              "en": "I am in the classroom now. I am ...",
+              "ar": "I am in the classroom now. I am ..."
+            }
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "completion"
+          },
+          "tags": [
+            "writing",
+            "independent"
+          ],
+          "content": {
+            "text": "I Think and Write — ماذا أفعل الآن في المدرسة؟\nI am in the classroom now. I am ...\nOriginal checklist: 25–30 words; capital letter at the beginning; final punctuation (. ? !); use of المضارع المستمر."
+          }
+        }
+      ]
+    },
+    {
+      "stageId": "check-progress",
+      "title": {
+        "en": "Check Progress",
+        "ar": "تحقق من تقدمك"
+      },
+      "stageOrder": 8,
+      "activities": [
+        {
+          "activityId": "s2-self-assessment-1",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع تسمية مرافق المدرسة.",
+            "ar": "أستطيع تسمية مرافق المدرسة."
+          },
+          "instructions": {
+            "en": "أستطيع تسمية مرافق المدرسة.",
+            "ar": "أستطيع تسمية مرافق المدرسة."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع تسمية مرافق المدرسة.",
+              "ar": "أستطيع تسمية مرافق المدرسة."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s2-self-assessment-2",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع استخدام المضارع المستمر.",
+            "ar": "أستطيع استخدام المضارع المستمر."
+          },
+          "instructions": {
+            "en": "أستطيع استخدام المضارع المستمر.",
+            "ar": "أستطيع استخدام المضارع المستمر."
+          },
+          "skills": "reading",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع استخدام المضارع المستمر.",
+              "ar": "أستطيع استخدام المضارع المستمر."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        },
+        {
+          "activityId": "s2-self-assessment-3",
+          "title": {
+            "en": "Now I Can — self-assessment",
+            "ar": "التقييم الذاتي"
+          },
+          "objective": {
+            "en": "أستطيع كتابة فقرة عن نشاطي الصفي.",
+            "ar": "أستطيع كتابة فقرة عن نشاطي الصفي."
+          },
+          "instructions": {
+            "en": "أستطيع كتابة فقرة عن نشاطي الصفي.",
+            "ar": "أستطيع كتابة فقرة عن نشاطي الصفي."
+          },
+          "skills": "writing",
+          "resourceIds": [],
+          "supportLevel": "self-assessment",
+          "activityType": "self-assessment",
+          "interaction": {
+            "responseType": "self-assessment",
+            "prompt": {
+              "en": "أستطيع كتابة فقرة عن نشاطي الصفي.",
+              "ar": "أستطيع كتابة فقرة عن نشاطي الصفي."
+            },
+            "options": [
+              {
+                "optionId": "0",
+                "text": "نعم"
+              },
+              {
+                "optionId": "1",
+                "text": "لا"
+              }
+            ]
+          },
+          "feedback": {},
+          "masteryCriteria": {
+            "criterionType": "self-reflection"
+          },
+          "tags": [
+            "self-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "stageId": "remediation",
+      "title": {
+        "en": "Remediation",
+        "ar": "المعالجة"
+      },
+      "stageOrder": 9,
+      "activities": []
+    }
+  ]
+}

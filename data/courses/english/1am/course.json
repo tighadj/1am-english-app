@@ -1,0 +1,45 @@
+{
+  "courseId": "english-1am",
+  "title": {
+    "en": "English — First Year Middle School",
+    "ar": "اللغة الإنجليزية — السنة الأولى متوسط"
+  },
+  "subject": {
+    "en": "English",
+    "ar": "اللغة الإنجليزية"
+  },
+  "grade": {
+    "en": "First Year Middle School (1AM)",
+    "ar": "السنة الأولى متوسط"
+  },
+  "country": "Algeria",
+  "sequences": [
+    {
+      "sequenceId": "sequence-1",
+      "sequenceOrder": 1,
+      "title": {
+        "en": "Habits & Preferences",
+        "ar": "العادات والتفضيلات"
+      },
+      "path": "sequences/sequence-1.json"
+    },
+    {
+      "sequenceId": "sequence-2",
+      "sequenceOrder": 2,
+      "title": {
+        "en": "School Life",
+        "ar": "الحياة المدرسية"
+      },
+      "path": "sequences/sequence-2.json"
+    },
+    {
+      "sequenceId": "sequence-3",
+      "sequenceOrder": 3,
+      "title": {
+        "en": "Past Holidays & Trips",
+        "ar": "العطل والرحلات الماضية"
+      },
+      "path": "sequences/sequence-3.json"
+    }
+  ]
+}
