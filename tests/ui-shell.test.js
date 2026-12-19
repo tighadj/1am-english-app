@@ -13,17 +13,17 @@ test('unknown and malformed routes safely fall back to home', () => {
   assert.equal(parseRoute('#/activity/one').name, 'home');
 });
 
-test('UI renderers do not assign innerHTML', async () => {
+test('UI renderers do not use innerHTML', async () => {
   const files = ['src/ui/navigation/bottom-nav.js', 'src/ui/renderers/dom.js', 'src/ui/renderers/home.js', 'src/ui/renderers/learn.js', 'src/ui/renderers/activity.js', 'src/ui/renderers/portfolio.js', 'src/ui/renderers/profile.js'];
   for (const file of files) {
     const source = await readFile(new URL('../' + file, import.meta.url), 'utf8');
-    assert.doesNotMatch(source, /\\.innerHTML\\s*=/, file + ' must not assign innerHTML');
+    assert.equal(source.includes('innerHTML'), false, file + ' must not use innerHTML');
   }
 });
 
 test('app entry loads styles and the ES module bootstrap', async () => {
   const html = await readFile(new URL('../app.html', import.meta.url), 'utf8');
-  assert.match(html, /type="module"/);
-  assert.match(html, /styles\\/tokens\\.css/);
-  assert.match(html, /src\\/app\\/main\\.js/);
+  assert.equal(html.includes('type="module"'), true);
+  assert.equal(html.includes('styles/tokens.css'), true);
+  assert.equal(html.includes('src/app/main.js'), true);
 });
