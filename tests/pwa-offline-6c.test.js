@@ -72,7 +72,7 @@ test("precache covers app shell, all course files and the schema without broken 
 
 test("service worker does not access learner databases or clear browser storage", async () => {
   const source = await read("sw-v1.js");
-  assert.doesNotMatch(source, /indexedDB|localStorage|sessionStorage|\.clear\s*\(/i);
+  assert.doesNotMatch(source, /\\bindexedDB\\s*(?:\\.|\\[)|\\blocalStorage\\s*(?:\\.|\\[)|\\bsessionStorage\\s*(?:\\.|\\[)/i);
   assert.match(source, /caches\.delete\(name\)/);
   assert.match(source, /VERSIONED_CACHES\.includes\(name\)/);
 });

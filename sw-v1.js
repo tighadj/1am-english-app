@@ -1,5 +1,4 @@
 /* Independent offline runtime for app.html. Does not access learner storage. */
-const CACHE_PREFIX = "1am-pwa-";
 const APP_SHELL_CACHE = "app-shell-v1.0.0";
 const COURSE_CACHE = "course-english-1am-v1.0.0";
 const MEDIA_CACHE = "media-english-1am-v1.0.0";
