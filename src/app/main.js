@@ -21,7 +21,7 @@ async function render(route){
  renderBottomNav(nav,page==='activity'?'learn':page,navigate);
  view.replaceChildren();
  if(page==='home')await renderHome(view,state,{t,navigate});
- else if(page==='learn')await renderLearn(view,state,{t,navigate});
+ else if(page==='learn')await renderLearn(view,state,{t,navigate,sequenceId:route.params?.sequenceId});
  else if(page==='activity')await renderActivity(view,state,route.params,{t,navigate});
  else if(page==='portfolio')await renderPortfolio(view,state,{t});
  else if(page==='profile')await renderProfile(view,state,{t});
