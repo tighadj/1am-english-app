@@ -1,41 +1,92 @@
-import { readLegacyV21 } from './legacy-v21-reader.js';
+import { readLegacyV21 } from "./legacy-v21-reader.js";
+
 export async function migrateV1({ db, storage, now = () => new Date().toISOString() }) {
+  const existing = await db.get("meta", "migration-v21");
+  if (existing?.status === "COMPLETED") return { ...existing, alreadyMigrated: true };
   const legacy = readLegacyV21(storage);
   if (!legacy.found) {
-    const result={id:'migration-v21',status:'COMPLETED',completedAt:now(),counts:{profiles:0,courseProgress:0},sourceFound:false};
-    await db.put('meta',result,'migration-v21');
+    const result = { id: "migration-v21", status: "COMPLETED", completedAt: now(), counts: { profiles: await db.count("profiles"), courseProgress: await db.count("courseProgress") }, sourceFound: false };
+    await db.put("meta", result, "migration-v21");
     return result;
   }
-  const d=legacy.data;
-  const profile={profileId:'current',name:d.name || '',className:d.cls || '1AM 1',legacyVersion:'v21',updatedAt:now()};
-  const progress=[];
-  for (const [key,value] of Object.entries(d.seq || {})) {
-    progress.push({progressId:`legacy-${key}`,sequenceId:key.replace('seq','sequence-'),correct:Number.isFinite(value.correct)?value.correct:0,exam:value.exam ?? null,legacyVersion:'v21',updatedAt:now()});
-  }
-  const existing=await db.get('meta','migration-v21');
-  if (existing?.status==='COMPLETED') return {status:'COMPLETED',counts:existing.counts,sourceFound:true,alreadyMigrated:true};
-  const profileBefore=await db.get('profiles','current');
-  const progressBefore=await Promise.all(progress.map(item=>db.get('courseProgress',item.progressId)));
-  const profilesBefore=await db.count('profiles');
-  const progressCountBefore=await db.count('courseProgress');
-  await db.put('meta',{id:'migration-v21',status:'IN_PROGRESS',startedAt:now()},'migration-v21');
+
+  const data = legacy.data;
+  const learnerId = "anonymous";
+  const profile = {
+    profileId: "current",
+    name: data.name || "",
+    className: data.cls || "1AM 1",
+    legacyVersion: "v21",
+    updatedAt: now()
+  };
+  const progress = Object.entries(data.seq || {}).map(([key, value]) => {
+    const sequenceId = key.replace(/^seq/, "sequence-");
+    return {
+      progressId: learnerId + ":" + sequenceId,
+      learnerId,
+      sequenceId,
+      completedActivityIds: [],
+      masteredActivityIds: [],
+      skillEvidence: {},
+      legacyCorrectCount: Number.isFinite(value.correct) ? value.correct : 0,
+      legacyExam: value.exam ?? null,
+      legacyVersion: "v21",
+      updatedAt: now()
+    };
+  });
+  const legacyStats = {
+    xp: Number.isFinite(data.xp) ? data.xp : 0,
+    badgesCount: Number.isInteger(data.badges) ? data.badges : 0,
+    source: "1am_store_v21",
+    importedAt: now()
+  };
+  const profileBefore = await db.get("profiles", "current");
+  const progressBefore = await Promise.all(progress.map(item => db.get("courseProgress", item.progressId)));
+  const profileCountBefore = await db.count("profiles");
+  const progressCountBefore = await db.count("courseProgress");
+  await db.put("meta", { id: "migration-v21", status: "IN_PROGRESS", startedAt: now() }, "migration-v21");
+
   try {
-    await db.transaction(['profiles','courseProgress','settings','meta'],'readwrite',async stores=>{
-      await stores.profiles.put(profile,'current');
-      for(const item of progress) await stores.courseProgress.put(item,item.progressId);
-      await stores.settings.put({id:'legacy-xp',value:Number.isFinite(d.xp)?d.xp:0},'legacy-xp');
-      await stores.settings.put({id:'legacy-badges',value:Number.isInteger(d.badges)?d.badges:0},'legacy-badges');
+    await db.transaction(["profiles", "courseProgress", "settings"], "readwrite", async stores => {
+      if (!profileBefore) await stores.profiles.put(profile, "current");
+      for (let i = 0; i < progress.length; i++) {
+        if (!progressBefore[i]) await stores.courseProgress.put(progress[i], progress[i].progressId);
+      }
+      await stores.settings.put({ id: "legacy-stats", value: legacyStats }, "legacy-stats");
     });
-    const counts={profiles:await db.count('profiles'),courseProgress:await db.count('courseProgress')};
-    const expectedProfiles=profilesBefore+(profileBefore?0:1);
-    const expectedProgress=progressCountBefore+progressBefore.filter(item=>!item).length;
-    if(counts.profiles!==expectedProfiles || counts.courseProgress!==expectedProgress) throw new Error('Post-migration record count verification failed');
-    for(const item of progress) if(!(await db.get('courseProgress',item.progressId))) throw new Error(`Missing migrated record: ${item.progressId}`);
-    const result={id:'migration-v21',status:'COMPLETED',completedAt:now(),counts,sourceFingerprintLength:legacy.raw.length};
-    await db.put('meta',result,'migration-v21');
-    return {...result,sourceFound:true};
-  } catch(error) {
-    await db.put('meta',{id:'migration-v21',status:'FAILED',failedAt:now(),errorMessage:error.message},'migration-v21').catch(()=>{});
+
+    const counts = { profiles: await db.count("profiles"), courseProgress: await db.count("courseProgress") };
+    const expectedProfiles = profileCountBefore + (profileBefore ? 0 : 1);
+    const expectedProgress = progressCountBefore + progressBefore.filter(item => !item).length;
+    if (counts.profiles !== expectedProfiles || counts.courseProgress !== expectedProgress) {
+      throw new Error("Post-migration record count verification failed");
+    }
+    if (!profileBefore && JSON.stringify(await db.get("profiles", "current")) !== JSON.stringify(profile)) {
+      throw new Error("Migrated profile verification failed");
+    }
+    for (let i = 0; i < progress.length; i++) {
+      const stored = await db.get("courseProgress", progress[i].progressId);
+      if (!stored || stored.sequenceId !== progress[i].sequenceId || stored.legacyCorrectCount !== progress[i].legacyCorrectCount) {
+        throw new Error("Migrated progress verification failed: " + progress[i].sequenceId);
+      }
+    }
+    const storedStats = await db.get("settings", "legacy-stats");
+    if (!storedStats || JSON.stringify(storedStats.value) !== JSON.stringify(legacyStats)) throw new Error("Legacy statistics verification failed");
+
+    const result = {
+      id: "migration-v21",
+      status: "COMPLETED",
+      completedAt: now(),
+      counts,
+      sourceFound: true,
+      sourceKey: "1am_store_v21",
+      sourceLength: legacy.raw.length,
+      legacyStats
+    };
+    await db.put("meta", result, "migration-v21");
+    return result;
+  } catch (error) {
+    await db.put("meta", { id: "migration-v21", status: "FAILED", failedAt: now(), errorMessage: error.message }, "migration-v21").catch(() => {});
     throw error;
   }
 }
