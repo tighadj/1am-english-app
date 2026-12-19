@@ -59,3 +59,8 @@ Each sequence contains five resources: one vocabulary, one grammar, one pronunci
 ## Validation
 
 The new test suite uses the existing `validateSequenceSchema` and `validateCrossReferences` functions. It checks all three sequence documents, exact nine-stage order, resource references, unique IDs, content-category coverage, and course manifest ordering. GitHub Actions provides the execution result for the commit.
+
+
+## Validation correction
+
+The initial CI run exposed a serialization issue: activity `skills` values were strings rather than arrays. All three sequence files now store each skill as a schema-compliant array. The original grammar headings from the legacy interface are also retained in each grammar resource title.
