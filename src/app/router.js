@@ -1,7 +1,7 @@
 export const ROUTES = Object.freeze(["home", "learn", "portfolio", "profile"]);
 
 export function parseRoute(hash = globalThis.location?.hash || "#/home") {
-  const parts = String(hash).replace(/^#\\/?/, "").split("/").filter(Boolean);
+  const parts = String(hash).replace(/^#\/?/, "").split("/").filter(Boolean);
   if (!parts.length || (!ROUTES.includes(parts[0]) && parts[0] !== "activity")) return { name: "home", params: {} };
   if (parts[0] === "activity" && parts.length === 3) {
     return { name: "activity", params: { sequenceId: decodeURIComponent(parts[1]), activityId: decodeURIComponent(parts[2]) } };
@@ -14,10 +14,10 @@ export function parseRoute(hash = globalThis.location?.hash || "#/home") {
 }
 
 export function navigate(path) {
-  const clean = String(path).replace(/^#?\\/?/, "");
+  const clean = String(path).replace(/^#?\/?/, "");
   if (!/^(home|learn|portfolio|profile)$/.test(clean) &&
-      !/^learn\\/[\\w-]+$/.test(clean) &&
-      !/^activity\\/[\\w-]+\\/[\\w-]+$/.test(clean)) throw new TypeError("Unsupported route");
+      !/^learn\/[\w-]+$/.test(clean) &&
+      !/^activity\/[\w-]+\/[\w-]+$/.test(clean)) throw new TypeError("Unsupported route");
   globalThis.location.hash = "/" + clean;
 }
 
