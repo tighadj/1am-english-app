@@ -35,7 +35,9 @@ const makeStorage = value => {
 };
 
 test("loads manifest and all three sequences in manifest order", async () => {
-  const loaded = await loadCourse({ courseUrl, schemaUrl, fetchImpl: await makeFetch() });
+  const manifest = await readJson(coursePath);
+  manifest.sequences.reverse();
+  const loaded = await loadCourse({ courseUrl, schemaUrl, fetchImpl: await makeFetch({ [coursePath]: manifest }) });
   assert.equal(loaded.course.courseId, "english-1am");
   assert.deepEqual(loaded.sequences.map(item => item.sequenceId), ["sequence-1", "sequence-2", "sequence-3"]);
   assert.deepEqual(loaded.sequences.map(item => item.learningStages.length), [9, 9, 9]);
@@ -122,4 +124,110 @@ test("failed database writes never report migration completion", async () => {
   assert.equal(result.status, MIGRATION_STATUS.FAILED);
   assert.notEqual((await db.get("meta", "migration-v21"))?.status, MIGRATION_STATUS.COMPLETED);
   assert.equal(storage.snapshot(), JSON.stringify({ name: "Failure", xp: 0, badges: 0, seq: {} }));
+});
+
+
+class FakeElement {
+  constructor(tag) { this.tagName = tag; this.children = []; this.listeners = {}; this.attributes = {}; this.textContent = ""; this.className = ""; this.hidden = false; this.disabled = false; }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = [...nodes]; }
+  addEventListener(type, callback) { this.listeners[type] = callback; }
+  setAttribute(name, value) { this.attributes[name] = value; }
+  click() { if (!this.disabled) this.listeners.click?.(); }
+}
+function collect(node, predicate = () => true) {
+  const found = predicate(node) ? [node] : [];
+  for (const child of node.children || []) found.push(...collect(child, predicate));
+  return found;
+}
+function withFakeDocument(callback) {
+  const previous = globalThis.document;
+  globalThis.document = { createElement: tag => new FakeElement(tag) };
+  return Promise.resolve().then(callback).finally(() => { globalThis.document = previous; });
+}
+const translate = value => typeof value === "string" ? value : (value?.ar || value?.en || "");
+
+test("home renders all three sequences with independent progress and navigates to each", async () => {
+  const [{ renderHome }, loaded] = await Promise.all([
+    import("../src/ui/renderers/home.js"),
+    loadCourse({ courseUrl, schemaUrl, fetchImpl: await makeFetch() })
+  ]);
+  await withFakeDocument(async () => {
+    const routes = [];
+    const root = new FakeElement("main");
+    const progressMap = new Map([
+      ["anonymous:sequence-1", { completedActivityIds: ["a1"] }],
+      ["anonymous:sequence-2", { completedActivityIds: ["a1", "a2"] }]
+    ]);
+    const state = {
+      ...loaded, learnerId: "anonymous",
+      repositories: {
+        progress: { get: async key => progressMap.get(key) },
+        xpEvents: { list: async () => [] },
+        badges: { list: async () => [] }
+      }
+    };
+    await renderHome(root, state, { t: translate, navigate: route => routes.push(route) });
+    const buttons = collect(root, node => node.tagName === "button");
+    assert.equal(buttons.length, 3);
+    assert.ok(collect(root, node => node.textContent === "1 / 16 نشاط مكتمل").length === 1);
+    assert.ok(collect(root, node => node.textContent === "2 / 16 نشاط مكتمل").length === 1);
+    buttons.forEach(button => button.click());
+    assert.deepEqual(routes, ["learn/sequence-1", "learn/sequence-2", "learn/sequence-3"]);
+  });
+});
+
+test("learn renderer shows nine stages for each selected sequence and activity links keep both IDs", async () => {
+  const { renderLearn } = await import("../src/ui/renderers/learn.js");
+  const loaded = await loadCourse({ courseUrl, schemaUrl, fetchImpl: await makeFetch() });
+  await withFakeDocument(async () => {
+    for (const sequence of loaded.sequences) {
+      const root = new FakeElement("main");
+      const routes = [];
+      await renderLearn(root, { ...loaded }, { t: translate, navigate: route => routes.push(route), sequenceId: sequence.sequenceId });
+      assert.equal(collect(root, node => node.className === "content-card section").length, 9);
+      const firstActivity = sequence.learningStages.flatMap(stage => stage.activities)[0];
+      const activityButton = collect(root, node => node.tagName === "button" && node.textContent === translate(firstActivity.title))[0];
+      assert.ok(activityButton, "first activity is rendered");
+      activityButton.click();
+      assert.deepEqual(routes, ["activity/" + sequence.sequenceId + "/" + firstActivity.activityId]);
+    }
+  });
+});
+
+test("activity renderer resolves an activity from the selected non-default sequence", async () => {
+  const { renderActivity } = await import("../src/ui/renderers/activity.js");
+  const loaded = await loadCourse({ courseUrl, schemaUrl, fetchImpl: await makeFetch() });
+  const sequence = loaded.sequences[1];
+  const activity = sequence.learningStages.flatMap(stage => stage.activities).find(item =>
+    !["speaking", "speech", "pronunciation"].includes(item.activityType) &&
+    !["speech", "speech-to-text"].includes(item.interaction?.responseType)
+  );
+  assert.ok(activity);
+  await withFakeDocument(async () => {
+    const root = new FakeElement("main");
+    const calls = [];
+    const state = {
+      ...loaded, learnerId: "anonymous", services: {},
+      engines: { activityEngine: { start: (selected, options) => { calls.push({ selected, options }); return { sessionId: "test-session" }; } } }
+    };
+    await renderActivity(root, state, { sequenceId: sequence.sequenceId, activityId: activity.activityId }, { t: translate, navigate() {} });
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].selected.activityId, activity.activityId);
+    assert.equal(calls[0].options.sequenceId, "sequence-2");
+    assert.ok(collect(root, node => node.textContent === translate(activity.title)).length >= 1);
+  });
+});
+
+test("progress records remain isolated by learner and sequence", async () => {
+  const { ProgressEngine } = await import("../src/engines/progress-engine.js");
+  const db = await makeDb();
+  const { ProgressRepository } = await import("../src/storage/index.js");
+  const engine = new ProgressEngine({ progressRepository: new ProgressRepository(db) });
+  await engine.update({ learnerId: "learner-a", sequenceId: "sequence-1", activityId: "a1" });
+  await engine.update({ learnerId: "learner-a", sequenceId: "sequence-2", activityId: "b1" });
+  await engine.update({ learnerId: "learner-b", sequenceId: "sequence-1", activityId: "c1" });
+  assert.deepEqual((await db.get("courseProgress", "learner-a:sequence-1")).completedActivityIds, ["a1"]);
+  assert.deepEqual((await db.get("courseProgress", "learner-a:sequence-2")).completedActivityIds, ["b1"]);
+  assert.deepEqual((await db.get("courseProgress", "learner-b:sequence-1")).completedActivityIds, ["c1"]);
 });
