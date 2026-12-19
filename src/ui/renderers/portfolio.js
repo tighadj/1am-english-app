@@ -1,1 +1,0 @@
-import{renderPortfolioFull}from'./portfolio-renderer.js';export async function renderPortfolio(root,state){return renderPortfolioFull(root,state);}

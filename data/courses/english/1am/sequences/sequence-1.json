@@ -115,8 +115,8 @@
       "resourceId": "res-s1-grammar",
       "type": "grammar",
       "title": {
-        "en": "Grammar reference",
-        "ar": "مرجع القواعد"
+        "en": "My Grammar Tools — المضارع البسيط (Simple Present)",
+        "ar": "My Grammar Tools — المضارع البسيط (Simple Present)"
       },
       "description": {
         "en": "Grammar forms and examples from the original app.",
@@ -248,7 +248,9 @@
             "en": "Review the vocabulary cards and their meanings.",
             "ar": "مراجعة بطاقات المفردات ومعانيها."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-vocabulary"
           ],
@@ -296,7 +298,9 @@
             "en": "Listen to and say the sentence supplied for this sequence.",
             "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
           },
-          "skills": "speaking",
+          "skills": [
+            "speaking"
+          ],
           "resourceIds": [
             "res-s1-vocabulary"
           ],
@@ -344,7 +348,9 @@
             "en": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):",
             "ar": "اختر الكلمة الدخيلة صوتياً (/ei/ vs classroom):"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s1-pronunciation"
           ],
@@ -407,7 +413,9 @@
             "en": "اختر الكلمة التي تنتهي بالصوت /ɪz/:",
             "ar": "اختر الكلمة التي تنتهي بالصوت /ɪz/:"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s1-pronunciation"
           ],
@@ -480,7 +488,9 @@
             "en": "1. Amal lives in Algiers. (True / False)",
             "ar": "1. Amal lives in Algiers. (True / False)"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-reading-text"
           ],
@@ -536,7 +546,9 @@
             "en": "2. At what time does she get up?",
             "ar": "2. At what time does she get up?"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-reading-text"
           ],
@@ -596,7 +608,9 @@
             "en": "3. \"She ______ her teeth.\"",
             "ar": "3. \"She ______ her teeth.\""
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-reading-text"
           ],
@@ -656,7 +670,9 @@
             "en": "4. \"love\" is a synonym of:",
             "ar": "4. \"love\" is a synonym of:"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-reading-text"
           ],
@@ -726,7 +742,9 @@
             "en": "Amal ______ up at 6:30 a.m. every day.",
             "ar": "Amal ______ up at 6:30 a.m. every day."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-grammar"
           ],
@@ -785,7 +803,9 @@
             "en": "I ______ like playing video games late.",
             "ar": "I ______ like playing video games late."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-grammar"
           ],
@@ -844,7 +864,9 @@
             "en": "______ he go to school on foot?",
             "ar": "______ he go to school on foot?"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s1-grammar"
           ],
@@ -913,7 +935,9 @@
             "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
             "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s1-writing-guides"
           ],
@@ -962,7 +986,9 @@
             "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
             "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s1-writing-guides"
           ],
@@ -1011,7 +1037,9 @@
             "en": "أستطيع تسمية أنشطة الروتين اليومي.",
             "ar": "أستطيع تسمية أنشطة الروتين اليومي."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1054,7 +1082,9 @@
             "en": "أستطيع تصريف الأفعال في المضارع البسيط.",
             "ar": "أستطيع تصريف الأفعال في المضارع البسيط."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1097,7 +1127,9 @@
             "en": "أستطيع كتابة فقرة عن روتيني اليومي.",
             "ar": "أستطيع كتابة فقرة عن روتيني اليومي."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",

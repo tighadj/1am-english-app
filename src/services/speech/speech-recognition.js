@@ -1,8 +1,0 @@
-export function createSpeechRecognition({Recognition=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition,navigatorObject=globalThis.navigator}={}) {
- const supported=typeof Recognition==='function';
- return {isSupported:()=>supported,async recognize({language='en-GB',continuous=false,interimResults=false}={}) {
-  if(!supported)return{ok:false,status:'unsupported',reason:'recognition-unavailable'};
-  if(navigatorObject?.onLine===false)return{ok:false,status:'offline',reason:'network'};
-  return new Promise(resolve=>{let done=false,rec;const finish=r=>{if(done)return;done=true;try{rec?.stop();}catch{}resolve(r);};try{rec=new Recognition();rec.lang=['en-GB','en-US'].includes(language)?language:'en-GB';rec.continuous=Boolean(continuous);rec.interimResults=Boolean(interimResults);rec.onresult=e=>{let text='';for(let i=e.resultIndex||0;i<e.results.length;i++)text+=e.results[i][0]?.transcript||'';if(text.trim())finish({ok:true,status:'recognized',transcript:text.trim()});};rec.onerror=e=>{const reason=e.error||'recognition-error';finish({ok:false,status:reason==='not-allowed'||reason==='service-not-allowed'?'denied':reason==='no-speech'?'no-speech':reason==='audio-capture'?'no-microphone':reason==='network'?'offline':'failed',reason});};rec.onnomatch=()=>finish({ok:false,status:'no-speech',reason:'no-match'});rec.onend=()=>{if(!done)finish({ok:false,status:'no-speech',reason:'empty-result'});};rec.start();}catch(e){finish({ok:false,status:'failed',reason:e?.name||'recognition-error'});}});
- }};
-}

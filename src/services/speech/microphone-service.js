@@ -1,6 +1,0 @@
-export function createMicrophoneService({mediaDevices=globalThis.navigator?.mediaDevices,permissions=globalThis.navigator?.permissions}={}) {
- const supported=Boolean(mediaDevices?.getUserMedia);
- return {isSupported:()=>supported,async checkPermission(){if(!supported)return{ok:false,status:'unsupported',reason:'microphone-unavailable'};try{if(permissions?.query){const p=await permissions.query({name:'microphone'});if(p.state==='denied')return{ok:false,status:'denied',reason:'NotAllowedError'};if(p.state==='granted')return{ok:true,status:'granted'};}}catch{}return{ok:true,status:'prompt'};},
- async requestAccess(){if(!supported)return{ok:false,status:'unsupported',reason:'microphone-unavailable'};let stream;try{stream=await mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());return{ok:true,status:'granted'};}catch(e){if(['NotAllowedError','SecurityError'].includes(e?.name))return{ok:false,status:'denied',reason:'NotAllowedError'};if(['NotFoundError','DevicesNotFoundError'].includes(e?.name))return{ok:false,status:'not-found',reason:'NotFoundError'};return{ok:false,status:'failed',reason:e?.name||'microphone-error'};}}
- };
-}

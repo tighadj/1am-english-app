@@ -115,8 +115,8 @@
       "resourceId": "res-s3-grammar",
       "type": "grammar",
       "title": {
-        "en": "Grammar reference",
-        "ar": "مرجع القواعد"
+        "en": "My Grammar Tools — الماضي البسيط (Past Simple)",
+        "ar": "My Grammar Tools — الماضي البسيط (Past Simple)"
       },
       "description": {
         "en": "Grammar forms and examples from the original app.",
@@ -248,7 +248,9 @@
             "en": "Review the vocabulary cards and their meanings.",
             "ar": "مراجعة بطاقات المفردات ومعانيها."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-vocabulary"
           ],
@@ -296,7 +298,9 @@
             "en": "Listen to and say the sentence supplied for this sequence.",
             "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
           },
-          "skills": "speaking",
+          "skills": [
+            "speaking"
+          ],
           "resourceIds": [
             "res-s3-vocabulary"
           ],
@@ -344,7 +348,9 @@
             "en": "اختر الكلمة المختلفة في نطق (-ed):",
             "ar": "اختر الكلمة المختلفة في نطق (-ed):"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s3-pronunciation"
           ],
@@ -407,7 +413,9 @@
             "en": "اختر صفة الطقس:",
             "ar": "اختر صفة الطقس:"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s3-pronunciation"
           ],
@@ -480,7 +488,9 @@
             "en": "1. Amine went to Constantine last winter. (True / False)",
             "ar": "1. Amine went to Constantine last winter. (True / False)"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-reading-text"
           ],
@@ -536,7 +546,9 @@
             "en": "2. How was the weather?",
             "ar": "2. How was the weather?"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-reading-text"
           ],
@@ -596,7 +608,9 @@
             "en": "3. Negative form of \"visited\":",
             "ar": "3. Negative form of \"visited\":"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-reading-text"
           ],
@@ -656,7 +670,9 @@
             "en": "4. \"delicious\" is a synonym of:",
             "ar": "4. \"delicious\" is a synonym of:"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-reading-text"
           ],
@@ -726,7 +742,9 @@
             "en": "Yesterday, we ______ to Algiers by train.",
             "ar": "Yesterday, we ______ to Algiers by train."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-grammar"
           ],
@@ -785,7 +803,9 @@
             "en": "The weather ______ very sunny last weekend.",
             "ar": "The weather ______ very sunny last weekend."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-grammar"
           ],
@@ -844,7 +864,9 @@
             "en": "She ______ visit the museum yesterday.",
             "ar": "She ______ visit the museum yesterday."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s3-grammar"
           ],
@@ -913,7 +935,9 @@
             "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
             "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s3-writing-guides"
           ],
@@ -962,7 +986,9 @@
             "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
             "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s3-writing-guides"
           ],
@@ -1011,7 +1037,9 @@
             "en": "أستطيع استخدام مفردات الطقس والمعالم.",
             "ar": "أستطيع استخدام مفردات الطقس والمعالم."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1054,7 +1082,9 @@
             "en": "أستطيع تصريف الأفعال في الماضي البسيط.",
             "ar": "أستطيع تصريف الأفعال في الماضي البسيط."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1097,7 +1127,9 @@
             "en": "أستطيع كتابة فقرة عن عطلتي الماضية.",
             "ar": "أستطيع كتابة فقرة عن عطلتي الماضية."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",

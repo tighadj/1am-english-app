@@ -115,8 +115,8 @@
       "resourceId": "res-s2-grammar",
       "type": "grammar",
       "title": {
-        "en": "Grammar reference",
-        "ar": "مرجع القواعد"
+        "en": "My Grammar Tools — المضارع المستمر (Present Continuous)",
+        "ar": "My Grammar Tools — المضارع المستمر (Present Continuous)"
       },
       "description": {
         "en": "Grammar forms and examples from the original app.",
@@ -248,7 +248,9 @@
             "en": "Review the vocabulary cards and their meanings.",
             "ar": "مراجعة بطاقات المفردات ومعانيها."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-vocabulary"
           ],
@@ -296,7 +298,9 @@
             "en": "Listen to and say the sentence supplied for this sequence.",
             "ar": "الاستماع إلى الجملة المقدمة لهذا المحور ومحاولة نطقها."
           },
-          "skills": "speaking",
+          "skills": [
+            "speaking"
+          ],
           "resourceIds": [
             "res-s2-vocabulary"
           ],
@@ -344,7 +348,9 @@
             "en": "اختر الكلمة التي تحتوي على الصوت /ŋ/:",
             "ar": "اختر الكلمة التي تحتوي على الصوت /ŋ/:"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s2-pronunciation"
           ],
@@ -407,7 +413,9 @@
             "en": "اختر الكلمة التي تحتوي على الصوت /dʒ/:",
             "ar": "اختر الكلمة التي تحتوي على الصوت /dʒ/:"
           },
-          "skills": "listening",
+          "skills": [
+            "listening"
+          ],
           "resourceIds": [
             "res-s2-pronunciation"
           ],
@@ -480,7 +488,9 @@
             "en": "1. Younes is in the canteen now. (True / False)",
             "ar": "1. Younes is in the canteen now. (True / False)"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-reading-text"
           ],
@@ -536,7 +546,9 @@
             "en": "2. What is Younes doing?",
             "ar": "2. What is Younes doing?"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-reading-text"
           ],
@@ -596,7 +608,9 @@
             "en": "3. \"They ______ writing notes now.\"",
             "ar": "3. \"They ______ writing notes now.\""
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-reading-text"
           ],
@@ -656,7 +670,9 @@
             "en": "4. Opposite of \"quiet\" is:",
             "ar": "4. Opposite of \"quiet\" is:"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-reading-text"
           ],
@@ -726,7 +742,9 @@
             "en": "I ______ studying English now.",
             "ar": "I ______ studying English now."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-grammar"
           ],
@@ -785,7 +803,9 @@
             "en": "Look! My classmates ______ reading in the library.",
             "ar": "Look! My classmates ______ reading in the library."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-grammar"
           ],
@@ -844,7 +864,9 @@
             "en": "What are you ______ today?",
             "ar": "What are you ______ today?"
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [
             "res-s2-grammar"
           ],
@@ -913,7 +935,9 @@
             "en": "Use the three supplied guide fields to generate a draft for the sequence topic.",
             "ar": "استخدام خانات الإرشاد الثلاث لتوليد مسودة حول موضوع المحور."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s2-writing-guides"
           ],
@@ -962,7 +986,9 @@
             "en": "Write a paragraph on the sequence topic using the supplied prompt; the original app checks 25–30 words, initial capital, final punctuation and target tense.",
             "ar": "كتابة فقرة حول موضوع المحور وفق النص الإرشادي ومعايير المراجعة الواردة في التطبيق."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [
             "res-s2-writing-guides"
           ],
@@ -1011,7 +1037,9 @@
             "en": "أستطيع تسمية مرافق المدرسة.",
             "ar": "أستطيع تسمية مرافق المدرسة."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1054,7 +1082,9 @@
             "en": "أستطيع استخدام المضارع المستمر.",
             "ar": "أستطيع استخدام المضارع المستمر."
           },
-          "skills": "reading",
+          "skills": [
+            "reading"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
@@ -1097,7 +1127,9 @@
             "en": "أستطيع كتابة فقرة عن نشاطي الصفي.",
             "ar": "أستطيع كتابة فقرة عن نشاطي الصفي."
           },
-          "skills": "writing",
+          "skills": [
+            "writing"
+          ],
           "resourceIds": [],
           "supportLevel": "self-assessment",
           "activityType": "self-assessment",
