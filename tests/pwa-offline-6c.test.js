@@ -22,7 +22,7 @@ test("manifest-v1 is valid and declares the app entry point and existing icons",
   const manifest = JSON.parse(await read("manifest-v1.json"));
   assert.equal(manifest.name, "1AM English Platform");
   assert.equal(manifest.short_name, "1AM English");
-  assert.equal(manifest.start_url, "./app.html");
+  assert.equal(manifest.start_url, "./index.html");
   assert.equal(manifest.scope, "./");
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.theme_color, "#173B59");
@@ -35,9 +35,9 @@ test("manifest-v1 is valid and declares the app entry point and existing icons",
 test("service worker defines three independently versioned cache stores", async () => {
   const source = await read("sw-v1.js");
   for (const cacheName of [
-    "app-shell-v1.0.0",
-    "course-english-1am-v1.0.0",
-    "media-english-1am-v1.0.0"
+    "app-shell-v1.0.1",
+    "course-english-1am-v1.0.1",
+    "media-english-1am-v1.0.1"
   ]) assert.ok(source.includes(cacheName), "missing cache " + cacheName);
   assert.match(source, /addEventListener\(["']install["']/);
   assert.match(source, /addEventListener\(["']activate["']/);
