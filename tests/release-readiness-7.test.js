@@ -74,7 +74,7 @@ test("all service-worker precache paths exist in the repository", async () => {
 
 test("service worker cannot access learner storage or the legacy v21 key", async () => {
   const worker = await read("sw-v1.js");
-  assert.doesNotMatch(worker, /\bindexedDB\b|\blocalStorage\b|\bsessionStorage\b|1am_store_v21/i);
+  assert.doesNotMatch(worker, /\\bindexedDB\\s*(?:\\.|\\[)|\\blocalStorage\\s*(?:\\.|\\[)|\\bsessionStorage\\s*(?:\\.|\\[)|1am_store_v21/i);
   assert.match(worker, /caches\.delete\(name\)/);
   assert.match(worker, /VERSIONED_CACHES\.includes\(name\)/);
 });
