@@ -35,6 +35,7 @@ The three source/backup blob SHA values match exactly. The backups are retained 
 | `manifest-v1.json` | Changed `start_url` from `./app.html` to `./index.html`. |
 | `README.md` | Added V1.0 product, architecture, local-run, testing, and content-authoring documentation. |
 | `docs/SLICE7_RELEASE_READINESS.md` | Added this cutover and release QA record. |
+| `tests/pwa-offline-6c.test.js` | Updated the existing PWA assertions for the new `index.html` start URL and `v1.0.1` cache versions. |
 | `tests/release-readiness-7.test.js` | Added regression checks for backups, entry-point/manifest alignment, precache paths, storage isolation, local profile/Portfolio persistence contracts, and documentation. |
 
 ### Files intentionally retained
@@ -95,7 +96,12 @@ The new `tests/release-readiness-7.test.js` adds checks for:
 - Local profile and Portfolio repository read/write behavior.
 - Presence of this release document and the root README.
 
-**Final test count and GitHub Actions result must be filled from the completed Slice 7 commit before merge approval.** Do not treat the 54-test Slice 6C baseline as the Slice 7 final result.
+Final Slice 7 verification on commit `cf98ed7d96acf72fb718d05779cdcee64ac8114e`:
+
+- `npm test` on GitHub Actions (Node.js 20.20.2): **62 tests, 62 passed, 0 failed, 0 skipped**.
+- GitHub Actions Run [#25](https://github.com/tighadj/1am-english-app/actions/runs/50677210137): **success**.
+- The run was triggered by a push to `feat/v1-modular-architecture`.
+- A separate local `npm test` execution on the release owner's Windows machine has not yet been recorded for Slice 7.
 
 ## 7. Manual pre-merge / pre-release QA checklist
 
@@ -125,7 +131,7 @@ The core offline scenario was previously exercised manually against the Slice 6C
 
 - [ ] Review the complete Slice 7 diff and the legacy backups.
 - [ ] Confirm all automated tests pass locally.
-- [ ] Confirm GitHub Actions succeeds on the final Slice 7 commit.
+- [x] Confirm GitHub Actions succeeds on the Slice 7 verification commit (`cf98ed7d96acf72fb718d05779cdcee64ac8114e`); rerun after any further file changes.
 - [ ] Complete the manual QA checklist or explicitly document accepted exceptions.
 - [ ] Obtain the release owner's explicit approval to open the Pull Request and merge.
 
