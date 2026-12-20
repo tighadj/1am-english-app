@@ -1,9 +1,10 @@
-/* Independent offline runtime for app.html. Does not access learner storage. */
-const APP_SHELL_CACHE = "app-shell-v1.0.0";
-const COURSE_CACHE = "course-english-1am-v1.0.0";
-const MEDIA_CACHE = "media-english-1am-v1.0.0";
+/* Independent offline runtime for index.html. Does not access learner storage. */
+const APP_SHELL_CACHE = "app-shell-v1.0.1";
+const COURSE_CACHE = "course-english-1am-v1.0.1";
+const MEDIA_CACHE = "media-english-1am-v1.0.1";
 
 const APP_SHELL_FILES = [
+  "./index.html",
   "./app.html",
   "./manifest-v1.json",
   "./icon-192.png",
@@ -146,7 +147,7 @@ async function networkFirst(request) {
     if (cached) return cached;
     if (request.mode === "navigate") {
       const shell = await caches.open(APP_SHELL_CACHE);
-      const app = await shell.match("./app.html");
+      const app = await shell.match("./index.html");
       if (app) return app;
     }
     return new Response(OFFLINE_MESSAGE, {
